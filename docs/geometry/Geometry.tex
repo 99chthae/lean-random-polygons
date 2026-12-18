@@ -1,0 +1,442 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\area}[1]{\lvert #1\rvert}
+\newcommand{\capd}[2]{C_{#1}(#2)}
+\newtheorem{theorem}{Theorem}
+\title{Rotation of planar caps of fixed area\\and comparison of directional depths}
+\author{Christoph Th\"ale\\
+\small Ruhr University Bochum, Germany\\
+\small\href{https://orcid.org/0009-0003-4554-1847}{ORCID 0009-0003-4554-1847}}
+\date{\small\textcopyright\ 2026 Christoph Th\"ale \quad
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+We bound the symmetric difference of two planar unit caps by one
+quarter of the integral of the squared chord length over the intervening
+directions. The proof uses two triangles in signed-distance coordinates.
+For half-overlapping unit caps we obtain a lower mass bound of four
+and prove sharpness. We compare directional depths by a common disk
+normalization and by an elementary argument in every finite dimension.
+We also give elementary arguments for parallel section estimates and
+the equal-chord normal form. We specify which arguments have been
+checked in Lean.
+\end{abstract}
+
+\section{Conventions}
+Let $K\subset\R^2$ be bounded and convex, of area $V>0$. Put
+$n_t=(\cos t,\sin t)$. For a unit normal $n$ write
+\[
+ C_n(p)=\{z\in K:n\cdot z\ge n\cdot p\},\qquad A_n(p)=|C_n(p)|.
+\]
+For $V>1$ let $h_t$ be the level for which
+$U_t=\{z\in K:n_t\cdot z\ge h_t\}$ has area one. Write $\ell(t)$
+for the diameter of the section at that level. We use real lifts and set
+$M(a,b)=\int_a^b\ell(t)^2\dd t$ for $a\le b$.
+Our normal angles equal the directed tangent angles of \cite{P}
+plus $\pi/2$. For $V=1$ we take $U_t=K$ and $\ell(t)=0$, as in the
+cutoff convention of \cite[Definition 3.5]{P}.
+
+Passing to the closure preserves areas and depths. Indeed homothetic
+copies of the closure about an interior point with ratios increasing
+to one lie in the interior and exhaust the area. A cutting line at an
+interior level meets the interior. Segments from such a meeting point
+to the ends of the closed section show that closure preserves its
+diameter. For a supporting line the diameter can increase on closure.
+
+The area above a level depends continuously on the angle and level by
+dominated convergence off the limiting line. It is strictly decreasing
+on the projection interval of the closure, since every intervening open
+strip meets the interior. This proves existence and uniqueness for
+interior areas. Compactness of the level range and uniqueness imply
+continuity of $h_t$. The chord diameter is upper semicontinuous by
+compactness of pairs of endpoints. It is lower semicontinuous because
+two interior points on the section can be projected onto nearby cutting
+lines and remain interior. In particular no smoothness assumption is
+needed.
+
+\section{The cost of rotating a cap}
+\begin{theorem}
+For $V\ge1$ and $a\le b$,
+\[
+ |U_a\mathbin{\triangle}U_b|\le\tfrac14 M(a,b).
+\]
+Consequently $M(a,b)\ge4$ if $|U_a\cap U_b|=1/2$.
+\end{theorem}
+\begin{proof}
+The assertion at $V=1$ is immediate. Otherwise work with the closure.
+Write $D(a,b)=|U_a\setminus U_b|=1-|U_a\cap U_b|$.
+The two exchanged pieces have equal area, so the symmetric difference
+has area $2D(a,b)$. The function $D$ satisfies the triangle inequality
+by inclusion and is continuous in the second variable by dominated
+convergence.
+
+Fix $t$ and $c>\ell(t)$. For all sufficiently small $s>0$ the distance
+between any $x\in U_t\setminus U_{t+s}$ and
+$y\in U_{t+s}\setminus U_t$ is less than $c$. Otherwise a sequence
+of violating pairs has a convergent subsequence whose two limits lie on
+the limiting chord by continuity of the signed distances
+$g_t(z)=n_t\cdot z-h_t$. Their distance would be at least $c$.
+
+Take $s<\pi$ as well. In the first piece the two coordinates
+$(g_t,-g_{t+s})$ are nonnegative. In the second piece use
+$(g_{t+s},-g_t)$. The sum of the four coordinates at $x,y$ is
+\[
+ (n_t-n_{t+s})\cdot(x-y)\le 2\sin(s/2)\norm{x-y}<sc.
+\]
+Thus on at least one whole piece the sum of its two coordinates is
+strictly below $sc/2$. This includes the case of an empty piece.
+The absolute Jacobian of each coordinate map is $\sin s$. The triangle
+in the positive quadrant gives
+\[
+ D(t,t+s)\le\frac{s^2c^2}{8\sin s}.
+\]
+This estimate uses only the equality of the two exchanged areas and
+does not require a differentiable motion of the chord midpoint.
+
+Given $\varepsilon>0$, choose $0<d<\ell(t)<c$ with
+$c^2<d^2+\varepsilon$. For all sufficiently small $s>0$,
+$\ell>d$ on $[t,t+s]$ and $c^2<(d^2+\varepsilon)\sin(s)/s$.
+It follows that
+\[
+ 8D(t,t+s)\le M(t,t+s)+\varepsilon s.
+\]
+The set of $t\in[a,b]$ satisfying
+$8D(a,t)\le M(a,t)+\varepsilon(t-a)$ is closed and contains $a$.
+At every member below $b$ the triangle inequality extends membership
+to a right neighborhood. Its maximum must therefore be $b$. Letting
+$\varepsilon$ decrease to zero proves the result.
+\end{proof}
+
+\section{Parallel sections and the equal-chord frame}
+For the closed body, fix orthonormal transverse and normal coordinates.
+Write $A(u)$ for the area above level $u$. For $v<u$ take the
+section $[x,x+a]$ at $u$ and $[y,z]$ at $v$.
+Put $b=z-y$. Assume $0<A(u)<V$. Then
+\begin{equation}\label{parallel}
+ b^2 A(u)\le a^2 A(v).
+\end{equation}
+Indeed when $b>0$, put $k=b/a$. We claim that
+$(p,q)\mapsto(y+k(p-x),v+k(q-u))$ sends the cap at $u$ into that at
+$v$. For $(p,q)$ in the former, let $t=(q-u)/(q-v)$. The segments
+to the endpoints at $v$ give
+\[
+ x\le (1-t)p+ty,\qquad (1-t)p+tz\le x+a.
+\]
+Hence $kt\le1$ and
+\[
+ ktp+(1-kt)y\le y+k(p-x)\le ktp+(1-kt)z.
+\]
+These extremes lie at the desired height $v+kt(q-v)$ on the same
+two segments. Convexity proves the inclusion and area scaling proves
+\eqref{parallel}. The case $b=0$ is immediate.
+
+Let $f(x)$ denote the diameter at cap area $-\log x$, with value zero
+for $x\le e^{-V}$. At $x=1$ use the actual supporting section.
+For $0<y\le x<1$, \eqref{parallel} gives
+$f(y)/\sqrt{-\log y}\le f(x)/\sqrt{-\log x}$, with the cutoff
+handled directly. For $0<x\le y\le1$ and $2\log(1/x)\le V$, use
+the opposite normal. For $x<y$ the complementary areas range from
+$V+\log x\ge V/2$ to $V+\log y\le V$. Thus $f(y)^2\le2f(x)^2$,
+which implies the factor two in \cite[Lemma 3.7]{P}. At a support
+face only the upper bound by the closed section is needed.
+Equal parameters and zero-area sets follow from the definitions.
+These arguments establish both \cite[Lemmas 3.6 and 3.7]{P}.
+
+For two interior cuts, even in different bodies, let $e_1,e_2$ be
+directed unit tangents with positive determinant, and $m,k>0$ the
+section lengths. Put $W=[m e_1,k e_2]$ and $d=\sqrt{\det W}$.
+The map $dW^{-1}$ has determinant one and takes the tangents to
+positive multiples $d/m,d/k$ of the successive coordinate vectors.
+A left half-plane is specified by a nonnegative determinant with the
+tangent, so its orientation is preserved. The new lines are perpendicular
+and both lengths equal $d$. This proves the standard-position assertion
+used in \cite[Section 6]{P} without assuming attained diameters.
+
+\section{A disk in the intersection}
+Take a compact convex intersection $E$ of two unit caps with
+$\lambda=|E|>0$. Choose $x,y,z\in E$ maximizing
+$D=\det(y-x,z-x)>0$ and let $W=[y-x,z-x]$. Replacing either of the
+last two vertices and reversing orientation if needed gives
+$E\subset x+W[-1,1]^2$. Thus $\lambda\le4D$.
+The determinant-one map
+\[
+ x+W(s,t)\longmapsto\sqrt D\,(s-1/4,t-1/4)
+\]
+puts a disk of radius $r=\sqrt D/4$ about zero inside $E$, because
+$[0,1/2]^2$ lies in the coordinate triangle. In particular
+$\lambda\le64r^2$. Depths are preserved under this change of coordinates
+with the induced normals, since it preserves half-plane order and area.
+
+For completeness we record the complementary upper mass estimate.
+For a tangent $e$ and determinant-one linear part $T$, the angular
+derivative is $1/\norm{Te}^2$ by the determinant formula for the
+derivative of argument. This cancels the squared length multiplier.
+The direction map preserves order and antipodes. We may therefore
+use disk coordinates on an interval $[u,v]$ of width at most $\pi$.
+The cap through zero at any intermediate normal lies in the union of
+the two through-zero endpoint caps, by positive linear combination of
+normals, or by coverage at antipodes. Its area is at most two.
+
+Write $L=\ell(t)$ and $h=h_t$. In the cap at level $\min(0,h)$,
+the triangle on the chord and zero gives $L|h|\le4$. For each endpoint
+$z$, one radius perpendicular to $z$ has nonnegative normal projection.
+Its triangle with zero and $z$ gives $r\norm z\le4$, hence $L\le8/r$.
+Choose $\norm z\ge L/2$. For any $\beta$,
+\[
+ \norm z\,|\sin(t-\beta)|\le |h|+|n_\beta\cdot z|.
+\]
+In each endpoint cap through zero fix a longest vector $w$.
+If $z$ is in that cap, take $n_\beta$ perpendicular to $w$.
+The triangle $0,z,w$ gives $\norm w\,|n_\beta\cdot z|\le2$.
+Otherwise, if $z$ is in neither cap, write
+$z=hn_t+k(-\sin t,\cos t)$ and take $\beta=v$ for $k\ge0$, $u$
+otherwise. Then $0>n_\beta\cdot z\ge-|h|$.
+Thus for one of four fixed directions $L^2|\sin(t-\beta)|\le16$.
+
+With $C=16384$ we have $\lambda L^2\le C$. Over this semicircle,
+each small-sine set $|\sin(t-\beta)|\le\delta$ has length at most
+$2\pi\delta$ by concavity of sine on $[0,\pi/2]$ and periodicity
+modulo $\pi$. Raising the truncation of $L^2$ from $4^j$ to $4^{j+1}$
+therefore adds at most $4^{j+1}8\pi C/4^j$ to the integral.
+The initial truncation at one costs at most $\pi$, giving
+\[
+ M(u,v)\le\pi+32\pi C\left\lceil\frac{\log(C/\lambda)}{\log4}\right\rceil.
+\]
+This is the logarithmic form of \cite[Lemma 7.3]{P}. For
+$\lambda=1/2$ it supplies the uniform upper bound paired with
+Theorem~1. In particular strict constants in (5.2) follow by reducing
+the lower bound and increasing the upper one.
+
+\section{Direct comparison of depths}
+\begin{theorem}
+If $V\ge2$ and two unit caps overlap in area $1/2$, then for their
+normals $a,b$ and every $p\in K$,
+\[
+ A_b(p)\le 1050625^2(1+A_a(p)).
+\]
+The same bound holds with the normals exchanged.
+\end{theorem}
+\begin{proof}
+Use Section~4 with $\lambda=1/2$. In the new coordinates the intersection
+contains the closed disk of radius $\rho=1/16$ about zero. Denote the
+transformed normals again by $a,b$. Each cap through zero has area at
+most one. A point $z$ of either through-zero cap has $\norm z\le64$,
+by taking the triangle with the perpendicular radius as above.
+For $h\le0$ and $a\cdot z\ge h$, put $d=1-16h$ and $q=\rho a$.
+Then $y=z/d+(1-1/d)q$ belongs to the through-zero cap, so
+\begin{equation}\label{normbound}
+ \norm z\le64d+(d-1)\rho=64-1025h.
+\end{equation}
+This holds also for $b$.
+
+Set $h=\min(0,a\cdot p)$. Every $z\in C_b(p)$ satisfies
+$b\cdot z\ge-\norm p$. Applying \eqref{normbound} twice gives
+\[
+ \norm z\le64+1025\norm p\le65664-1050625h.
+\]
+Write $N=1050625$. Since $(N-1)\rho=65664$, convexity and the last
+bound put $q+(z-q)/N$ in the cap at level $h$ for $a$. Its area
+is at most $1+A_a(p)$, since it is either the cap through zero or
+the cap through $p$. Area scaling by $N^{-2}$ proves the assertion.
+The same normalization works in reverse.
+\end{proof}
+This proves the depth comparison of the manuscript's Lemma~2.1
+without the additional cap-area estimate. The constant was chosen
+for simplicity.
+
+\section{A separate bound in the perpendicular frame}
+We give a mathematical derivation of the estimate recorded as
+\texttt{Equation67}, corresponding to \cite[(6.7)]{P} and its
+accompanying width bounds. This section is independent of the proof
+of Theorem~2 and has not been checked in Lean.
+
+Start in the perpendicular frame of Section~3 with common unit-section
+length $W$. Apply the disk normalization of Section~5 and use $a,b$
+for its two unit normals. Put $R=64$. Every point of either unit cap
+has norm at most $R$, since the whole disk lies in each and a triangle
+with a perpendicular radius has area at most one. For the new section
+lengths $w_a,w_b$,
+\[
+ \rho\le w_a,w_b\le 2R.
+\]
+Indeed the cutting levels are at most $-\rho$. For the opposite
+normal the cap at each unit line has area $V-1$ and the deeper cap
+through zero has area at most $V$. Its section contains a diameter of
+the disk. Thus \eqref{parallel} gives $w_a^2\ge(2\rho)^2(V-1)/V$
+and likewise for $b$.
+
+To quantify transversality, suppose the first transformed level is
+at least the second. The first unit cap outside the second lies in
+a strip normal to $b$ of width at most $R\norm{a-b}$, since
+$|(a-b)\cdot z|\le R\norm{a-b}$ there. The strip inside the ball of
+radius $R$ has area at most $2R^2\norm{a-b}$. The exchanged area is
+$1/2$. Interchanging the roles for the other level order gives
+$\norm{a-b}\ge1/(4R^2)$ in both cases.
+The union has area $3/2<V$, so choose $z$ outside both caps. Then
+$a\cdot z,b\cdot z<-\rho$. For $\norm z\le128$ each projection is
+at most $-\norm z/2050$. For $\norm z>128$ the same conclusion follows
+from \eqref{normbound}. Hence $\norm{a+b}\ge2/2050$ and
+\[
+ |\det(a,b)|=\tfrac12\norm{a-b}\norm{a+b}\ge
+ \sigma:=1/(4R^2\cdot2050).
+\]
+Area preservation gives $W^2=w_aw_b|\det(a,b)|$ by applying the
+linear part to the two original chord vectors. Consequently
+$\rho\sqrt\sigma\le W\le2R$. Any first-direction section of
+original length $w$ has transformed length at most
+$Qw$, where $Q=2R/(\rho\sqrt\sigma)$.
+
+Now let $p$ be a transformed point, put $h=a\cdot p$, and take
+$z\in C_b(p)\setminus C_a(p)$. If $h\ge0$, then
+$\norm p\le64$ and \eqref{normbound} gives $\norm z\le65664$.
+If $h<0$, the point $y=\tau z$ with $\tau=h/(a\cdot z)\in(0,1)$
+lies on the section through $p$, so $\norm{y-p}\le Qw$. Here $w$
+is the original width through the preimage of $p$. For
+$\norm z>128$, \eqref{normbound} forces $b\cdot z\le-\norm z/2050$,
+since nonnegative projection would imply $\norm z\le64$. Thus
+\[
+ Qw\ge b\cdot(y-p)\ge (1-\tau)(-b\cdot z)
+     \ge \norm{z-y}/2050.
+\]
+When $\norm z\le128$ we have $\norm{z-y}\le128$ directly.
+In every case $\norm{z-p}\le66000+2051Qw$. For nonclosed sets
+one may take closures for these estimates. If $h<0$ and the excess
+is nonempty, its point $z$ and the origin straddle the cutting
+line, so this is an interior section and its diameter is unchanged.
+
+Bounding the excess area by the area of that ball yields
+$2\pi\,66000^2+2\pi(2051Q)^2w^2$. For example take
+$R_0=66000\sqrt{2\pi}$ and
+$\omega=\arctan(1/(2\pi(2051Q)^2))$. Then $W\le R_0$ and the
+excess is at most
+\[
+ 2+R_0^2+R_0^2\cot\omega+w^2\cot\omega.
+\]
+These constants realize the numerical form of the estimate without
+identifying $\omega$ with a particular angle in the original figure.
+
+\section{Depth comparison in finite dimension}
+For a bounded convex set $K\subset\R^d$ of positive volume, a unit
+vector $u$ and $p\in K$, define
+\[
+ C_u(p)=\{x\in K:u\cdot x\ge u\cdot p\},\qquad A_u(p)=|C_u(p)|.
+\]
+A cap with normal $u$ is the intersection with $K$ of a half-space
+$u\cdot x\ge a$. The comparison below uses homotheties.
+\begin{theorem}
+Let $d\ge1$, $0<s<|K|$ and $0<\tau\le1$. Suppose caps $U,W$ of
+normals $u,w$ both have volume $s$ and $|U\cap W|\ge\tau s$. Put
+\[
+ q=(1-\tau)^{1/d},\qquad B=(1-q)^{-1}.
+\]
+For every $p\in K$,
+\[
+ A_w(p)\le B^{2d}\max\{s,A_u(p)\},\qquad
+ A_u(p)\le B^{2d}\max\{s,A_w(p)\}.
+\]
+\end{theorem}
+\begin{proof}
+Closure changes none of the volumes. Indeed, contracting the closure
+towards an interior point by any ratio strictly between zero and one
+puts it inside the interior, and the contracted volumes approach
+$|\overline K|$. Thus the boundary is null, including after any cuts.
+Work on the closure. For $h=\max_{x\in\overline K}u\cdot x$ and cutting
+level $a$ of $U$, one has $h>a$, since a hyperplane has zero volume.
+Set $f(x)=(h-u\cdot x)/(h-a)$ and define $g$ likewise for $W$.
+Both functions are nonnegative and attain zero. On the closed body
+$U=\{f\le1\}$ and $W=\{g\le1\}$, with the same convention for
+sublevels below.
+
+If $x\in U$ and $t=g(x)>B$, choose $q<r<1-1/t$. By convexity
+$(1-r)x+rU\subset U$, while $g\ge(1-r)t>1$ throughout this copy.
+Its volume $r^ds$ exceeds $(1-\tau)s$, contradicting the bound on
+$|U\setminus W|$. Thus $g\le B$ on $U$. The strict choice of $r$
+also works for $\tau=1$.
+
+Write $F=\max(1,f)$ and $G=\max(1,g)$. Choose $z$ with $f(z)=0$.
+For any $x\in\overline K$ the point $y=z+(x-z)/F(x)$ lies in $U$, and
+$g(x)/F(x)\le g(y)\le B$. Since $B\ge1$, this gives $G\le BF$,
+and symmetry gives $F\le BG$. For $x\in C_w(p)$ it follows that
+\[
+ f(x)\le F(x)\le BG(x)\le BG(p)\le B^2F(p).
+\]
+Contract this cap about $z$ by $B^{-2}$. Its image lies in
+$\{f\le F(p)\}$, the larger of the nested caps $U,C_u(p)$.
+Comparing volumes gives the first assertion. Interchange the normals
+for the second.
+\end{proof}
+Only nonzero linear functionals and translation-invariant volume are
+needed. The dimension enters through volume scaling. In dimension two,
+for $s=1$ and $\tau=1/2$, the coefficient is
+\[
+ (2+\sqrt 2)^4=68+48\sqrt 2<136
+\]
+since $\sqrt2<17/12$. Thus $136(1+A_u(p))$ suffices for the
+application to adjacent caps. We make no optimality claim for this
+coefficient.
+
+\section{Equality in the rotation bound}
+\subsection*{Sharpness}
+Let $K$ be the closed disk of radius $R=\sqrt{2/\pi}$.
+All unit cuts are diameters. For $\delta=b-a\in[0,\pi]$ the intersection
+of the half-disks has angle $\pi-\delta$, hence area
+$(\pi-\delta)R^2/2$. Consequently
+\[
+ |U_a\mathbin{\triangle}U_b|=R^2\delta,\qquad
+ M(a,b)=4R^2\delta.
+\]
+At $\delta=\pi/2$ the overlap is $1/2$ and $M=4$.
+This single example forces any universal upper coefficient to be
+at least $1/4$ and any universal lower bound at half overlap to be
+at most four.
+
+\subsection*{Further equality cases}
+Suppose $K=-K$ and $V=2$. Inversion through the origin exchanges
+the sides of each central cut, so all unit cuts pass through zero.
+Let $\rho(\phi)$ be the radial extent of $K$ in direction $n_\phi$.
+By symmetry $\ell(t)=2\rho(t-\pi/2)$. Up to boundary rays the part
+lost by the first cap for $0\le b-a\le\pi$ runs from $a-\pi/2$
+to $b-\pi/2$. Polar integration gives
+\[
+ D(a,b)=\tfrac12\int_{a-\pi/2}^{b-\pi/2}\rho(\phi)^2\dd\phi
+       =M(a,b)/8.
+\]
+Thus equality extends to ellipses and centrally symmetric polygons
+of area two. Every adjacent half-overlap pair in this family has
+mass four. No classification of equality cases is asserted.
+
+\section{Verification scope}
+The Lean~4 development uses the namespace \texttt{PoissonPolygons.Pardon}.
+
+Theorem~1 is \texttt{Sweep.quarter\_mass} with real interval integration,
+including nonclosed sets, equality of the endpoints and total area one.
+The statements \texttt{lemma36}, \texttt{lemma37} and
+\texttt{standardPosition} use the original project interfaces.
+The upper mass estimate uses the independent \texttt{lemma73}
+in \texttt{Intersection.lean}. Together they yield
+\texttt{equation52}. Theorem~2 is \texttt{lemma21\_depth\_direct}
+and is retained as a separate proof. The main development uses
+Theorem~3 via \texttt{CapDepth.compare\_depths} and
+\texttt{Pardon.depth136}. The sharp constants and symmetric equality
+cases are proved in \texttt{Sharp.lean} and \texttt{Equality.lean}.
+The combined result is \texttt{lemma2\_1\_verified}.
+All of these statements are free of literature premises.
+Section~6 is included as a separate mathematical argument only.
+The final probabilistic theorem retains the mean and lower variance
+comparisons and the general second-order Poincaré inequality as
+explicit inputs.
+
+\begin{thebibliography}{1}
+\bibitem{P} J. Pardon, Central limit theorems for random polygons in
+an arbitrary convex set, \emph{Ann. Probab.} \textbf{39} (2011),
+881--903. \href{https://doi.org/10.1214/10-AOP568}{doi:10.1214/10-AOP568}.
+IMS reprint \href{https://arxiv.org/abs/1003.4209v3}{arXiv:1003.4209v3}.
+\end{thebibliography}
+\end{document}

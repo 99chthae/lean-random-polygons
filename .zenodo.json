@@ -1,0 +1,17 @@
+{
+  "title": "Uniform Berry–Esseen bounds for random polygons: A formalization in Lean 4",
+  "version": "1.0.0",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Thäle, Christoph",
+      "affiliation": "Ruhr University Bochum, Germany",
+      "orcid": "0009-0003-4554-1847"
+    }
+  ],
+  "description": "<p>lean-random-polygons formalizes uniform Berry–Esseen bounds for the vertex count and missed area of planar random polygons in Lean 4. It treats Kolmogorov and Wasserstein distances. The Poisson results depend on two explicit literature hypotheses and the fixed-sample results on five. The geometric supplement includes independent proofs of cap estimates, equality cases and sharpness.</p><p>The software, Lean sources and verification scripts are licensed under Apache-2.0. The original mathematical exposition and documentation are licensed separately under CC BY 4.0. See LICENSE for the full scope and docs/AI.md for the AI assistance disclosure.</p><p>The source manuscript is Christoph Thäle’s Uniform Berry–Esseen bounds for random polygons. Its TeX SHA-256 is 1f5bfa80d391ec6690d13c221c924e608db1ef3f1578d19fe15ef11b9bac8bc1. The manuscript is excluded from this software distribution.</p><p>Source repository: https://github.com/99chthae/lean-random-polygons</p>",
+  "license": "apache-2.0",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": ["Lean 4", "stochastic geometry", "convex geometry", "normal approximation", "random polygons"]
+}

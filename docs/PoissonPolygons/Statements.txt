@@ -1,0 +1,1919 @@
+
+I. FINAL THEOREMS AND COMPANION RESULTS
+
+PoissonPolygons.Body.uniform_berry_esseen_realization.{u_1} (h9 : PoissonPolygons.Pardon.Section9)
+  (hTY : PoissonPolygons.TY.Theorem21Remark22) :
+  ∃ C V₀,
+    0 < C ∧
+      0 < V₀ ∧
+        ∀ (K : PoissonPolygons.Body) (r : ℝ),
+          0 < r →
+            V₀ ≤ r * K.V →
+              ∀ (Ω : Type u_1) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω)
+                [MeasureTheory.IsProbabilityMeasure P] (η : Ω → K.States),
+                Measurable η →
+                  PoissonPolygons.IsPoisson P (K.counting ∘ η)
+                      (ENNReal.ofReal r • MeasureTheory.MeasureSpace.volume.restrict K.carrier) →
+                    ∀ (F : Ω → ℝ),
+                      F = K.vertices ∘ η ∨ F = K.areaMissed ∘ η →
+                        0 < ProbabilityTheory.variance F P ∧
+                          PoissonPolygons.normalDistance P (PoissonPolygons.standardized P F) ≤
+                            C / √(∫ (ω : Ω), K.vertices (η ω) ∂P)
+PoissonPolygons.Body.uniform_berry_esseen (h9 : PoissonPolygons.Pardon.Section9)
+  (hTY : PoissonPolygons.TY.Theorem21Remark22) :
+  ∃ C V₀,
+    0 < C ∧
+      0 < V₀ ∧
+        ∀ (K : PoissonPolygons.Body) (r : ℝ),
+          0 < r →
+            V₀ ≤ r * K.V →
+              ∀ (P : MeasureTheory.Measure K.States) [MeasureTheory.IsProbabilityMeasure P],
+                PoissonPolygons.IsPoisson P K.counting
+                    (ENNReal.ofReal r • MeasureTheory.MeasureSpace.volume.restrict K.carrier) →
+                  ∀ (F : K.States → ℝ),
+                    F = K.vertices ∨ F = K.areaMissed →
+                      0 < ProbabilityTheory.variance F P ∧
+                        PoissonPolygons.normalDistance P (PoissonPolygons.standardized P F) ≤
+                          C / √(∫ (s : K.States), K.vertices s ∂P)
+PoissonPolygons.Body.unit_berry_esseen (h9 : PoissonPolygons.Pardon.Section9)
+  (hTY : PoissonPolygons.TY.Theorem21Remark22) : PoissonPolygons.Body.UnitRate
+PoissonPolygons.Body.lemma3_1 :
+  ∃ ε M,
+    ε ∈ Set.Ioo 0 1 ∧
+      0 < M ∧
+        ∀ (K : PoissonPolygons.Body) (hv : 2 ≤ K.V) (d : K.Division hv) (P : MeasureTheory.Measure K.States)
+          [MeasureTheory.IsProbabilityMeasure P],
+          K.IsUnitPoisson P →
+            ∀ (F : Fin d.m → K.States → ℝ),
+              (∀ (i : Fin d.m), F i = d.N i ∨ F i = d.A i) →
+                have α := fun i => ↑(d.a ↑i);
+                K.FirstBounds K.insertAt F P ε M α ∧ K.SecondBounds K.insertAt F P ε M α
+PoissonPolygons.Body.proposition3_3_verified (hTY : PoissonPolygons.TY.Theorem21Remark22) {ε M : ℝ} (he : 0 < ε)
+  (he' : ε ≤ 1) (hm : 0 < M) :
+  ∃ C,
+    0 < C ∧
+      ∀ (T : PoissonPolygons.Body) (hv : 2 ≤ T.V) (d : T.Division hv) (ν : MeasureTheory.Measure T.States)
+        [MeasureTheory.IsProbabilityMeasure ν] (H : Fin d.m → T.States → ℝ),
+        have α := fun i => ↑(d.a ↑i);
+        T.IsUnitPoisson ν →
+          (∀ (i : Fin d.m), Measurable (H i)) →
+            (∀ (i : Fin d.m), MeasureTheory.MemLp (H i) 2 ν) →
+              T.FirstBounds T.insertAt H ν ε M α →
+                T.SecondBounds T.insertAt H ν ε M α →
+                  have S := ∑ i, H i;
+                  0 < ProbabilityTheory.variance S ν →
+                    PoissonPolygons.normalDistance ν (PoissonPolygons.standardized ν S) ≤
+                      C * √↑d.m / ProbabilityTheory.variance S ν
+PoissonPolygons.Pardon.lemma73 : PoissonPolygons.Pardon.Lemma73
+PoissonPolygons.Pardon.lemma74 : PoissonPolygons.Pardon.Lemma74
+PoissonPolygons.Pardon.lemma74_of_lemma73 (h : PoissonPolygons.Pardon.Lemma73) : PoissonPolygons.Pardon.Lemma74
+PoissonPolygons.Pardon.TriangleAudit.counterexample (V : ℝ) :
+  ∃ S p a x y b,
+    IsCompact S ∧
+      Convex ℝ S ∧
+        (interior S).Nonempty ∧
+          V < MeasureTheory.MeasureSpace.volume.real S ∧
+            p ∈ S ∧
+              a < x ∧
+                x < y ∧
+                  y < b ∧
+                    b < a + Real.pi ∧
+                      PoissonPolygons.Pardon.massTo (PoissonPolygons.Pardon.tangentMeasure S) a b ∈ Set.Ioc 0 4 ∧
+                        PoissonPolygons.Pardon.massTo (PoissonPolygons.Pardon.tangentMeasure S) a x =
+                            PoissonPolygons.Pardon.massTo (PoissonPolygons.Pardon.tangentMeasure S) a b / 3 ∧
+                          PoissonPolygons.Pardon.massTo (PoissonPolygons.Pardon.tangentMeasure S) x y =
+                              PoissonPolygons.Pardon.massTo (PoissonPolygons.Pardon.tangentMeasure S) a b / 3 ∧
+                            PoissonPolygons.Pardon.massTo (PoissonPolygons.Pardon.tangentMeasure S) y b =
+                                PoissonPolygons.Pardon.massTo (PoissonPolygons.Pardon.tangentMeasure S) a b / 3 ∧
+                              PoissonPolygons.Pardon.A S p a < 1 ∧
+                                PoissonPolygons.Pardon.A S p b < 1 ∧
+                                  1 < PoissonPolygons.Pardon.A S p x ∧
+                                    1 < PoissonPolygons.Pardon.A S p y ∧
+                                      p ∉ PoissonPolygons.Pardon.unitSet S x ∩ PoissonPolygons.Pardon.unitSet S y
+PoissonPolygons.Pardon.standardPosition : PoissonPolygons.Pardon.StandardPosition
+PoissonPolygons.Pardon.lemma36 : PoissonPolygons.Pardon.Lemma36
+PoissonPolygons.Pardon.lemma37 : PoissonPolygons.Pardon.Lemma37
+PoissonPolygons.Pardon.lemma21_depth_direct : ∃ H₀, 0 < H₀ ∧ PoissonPolygons.DepthComparison H₀
+PoissonPolygons.Pardon.Sweep.quarter_mass {S : Set PoissonPolygons.Plane} (hs : PoissonPolygons.Pardon.BoundedConvex S)
+  (hV : 1 ≤ MeasureTheory.MeasureSpace.volume.real S) {a b : ℝ} (hab : a ≤ b) :
+  MeasureTheory.MeasureSpace.volume.real
+      (symmDiff (PoissonPolygons.Pardon.Sweep.capOne S a) (PoissonPolygons.Pardon.Sweep.capOne S b)) ≤
+    (∫ (t : ℝ) in a..b, PoissonPolygons.Pardon.chordLength S (Real.exp (-1)) ↑t ^ 2) / 4
+PoissonPolygons.Pardon.Sweep.half_lower {K : PoissonPolygons.Body} {hv : 2 ≤ K.V} {a b : ℝ}
+  (h : PoissonPolygons.Pardon.Adjacent K hv a b) : 4 ≤ K.arcMass hv a b
+PoissonPolygons.Pardon.equation52 : PoissonPolygons.Pardon.Equation52
+PoissonPolygons.Pardon.lemma2_1_verified :
+  ∃ c₀ C₀ H₀,
+    0 < c₀ ∧
+      0 < C₀ ∧
+        0 < H₀ ∧
+          ∀ (K : PoissonPolygons.Body) (hv : 2 ≤ K.V),
+            (∀ (a b : ℝ),
+                PoissonPolygons.Pardon.Adjacent K hv a b →
+                  c₀ ≤ K.arcMass hv a b ∧
+                    K.arcMass hv a b ≤ C₀ ∧
+                      ∀ x ∈ K.carrier,
+                        PoissonPolygons.Body.depth (↑b) K x ≤ H₀ * (1 + PoissonPolygons.Body.depth (↑a) K x) ∧
+                          PoissonPolygons.Body.depth (↑a) K x ≤ H₀ * (1 + PoissonPolygons.Body.depth (↑b) K x)) ∧
+              ∀ (a : ℝ), ∃ b, PoissonPolygons.Pardon.Adjacent K hv a b
+PoissonPolygons.CapDepth.compare_depths.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure]
+  {S : Set E} {u w : E →L[ℝ] ℝ} {a b s τ : ℝ} (hd : 0 < Module.finrank ℝ E) (hb : Bornology.IsBounded S)
+  (hv : Convex ℝ S) (hu : u ≠ 0) (hw : w ≠ 0) (hs : s ∈ Set.Ioo 0 (μ.real S)) (ht : τ ∈ Set.Ioc 0 1)
+  (hU : μ.real (PoissonPolygons.CapDepth.cap S u a) = s) (hW : μ.real (PoissonPolygons.CapDepth.cap S w b) = s)
+  (ho : τ * s ≤ μ.real (PoissonPolygons.CapDepth.cap S u a ∩ PoissonPolygons.CapDepth.cap S w b)) (p : E) (hp : p ∈ S) :
+  PoissonPolygons.CapDepth.depth μ S w p ≤
+      PoissonPolygons.CapDepth.factor (Module.finrank ℝ E) τ ^ (2 * Module.finrank ℝ E) *
+        Max.max s (PoissonPolygons.CapDepth.depth μ S u p) ∧
+    PoissonPolygons.CapDepth.depth μ S u p ≤
+      PoissonPolygons.CapDepth.factor (Module.finrank ℝ E) τ ^ (2 * Module.finrank ℝ E) *
+        Max.max s (PoissonPolygons.CapDepth.depth μ S w p)
+PoissonPolygons.CapDepth.euclidean {d : ℕ} (hd : 1 ≤ d) {S : Set (EuclideanSpace ℝ (Fin d))}
+  (hb : Bornology.IsBounded S) (hv : Convex ℝ S) {u w : EuclideanSpace ℝ (Fin d)} (hu : ‖u‖ = 1) (hw : ‖w‖ = 1)
+  {a b s τ : ℝ} (hs : s ∈ Set.Ioo 0 (MeasureTheory.MeasureSpace.volume.real S)) (ht : τ ∈ Set.Ioc 0 1)
+  (hU : MeasureTheory.MeasureSpace.volume.real ({x | a ≤ Inner.inner ℝ u x} ∩ S) = s)
+  (hW : MeasureTheory.MeasureSpace.volume.real ({x | b ≤ Inner.inner ℝ w x} ∩ S) = s)
+  (ho :
+    τ * s ≤
+      MeasureTheory.MeasureSpace.volume.real ({x | a ≤ Inner.inner ℝ u x} ∩ S ∩ ({x | b ≤ Inner.inner ℝ w x} ∩ S)))
+  (p : EuclideanSpace ℝ (Fin d)) (hp : p ∈ S) :
+  have A := fun v => MeasureTheory.MeasureSpace.volume.real ({x | Inner.inner ℝ v p ≤ Inner.inner ℝ v x} ∩ S);
+  have B := 1 / (1 - (1 - τ) ^ (1 / ↑d));
+  A w ≤ B ^ (2 * d) * Max.max s (A u) ∧ A u ≤ B ^ (2 * d) * Max.max s (A w)
+PoissonPolygons.CapDepth.factor_two : PoissonPolygons.CapDepth.factor 2 (1 / 2) ^ (2 * 2) = 68 + 48 * √2
+PoissonPolygons.CapDepth.factor_lt : 68 + 48 * √2 < 136
+PoissonPolygons.Pardon.half_depth (K : PoissonPolygons.Body) (hv : 2 ≤ K.V) (a b : Real.Angle)
+  (hc : PoissonPolygons.Pardon.Half K hv a b) (p : PoissonPolygons.Plane) (hp : p ∈ K.carrier) :
+  PoissonPolygons.Body.depth b K p ≤ (68 + 48 * √2) * Max.max 1 (PoissonPolygons.Body.depth a K p) ∧
+    PoissonPolygons.Body.depth a K p ≤ (68 + 48 * √2) * Max.max 1 (PoissonPolygons.Body.depth b K p)
+PoissonPolygons.Pardon.depth136 : PoissonPolygons.DepthComparison 136
+PoissonPolygons.Pardon.Sweep.disk_quarter {a b : ℝ} (ha : a ≤ b) (hb : b ≤ a + Real.pi) :
+  MeasureTheory.MeasureSpace.volume.real
+      (symmDiff (PoissonPolygons.Pardon.Sweep.capOne PoissonPolygons.Pardon.Sweep.disk.carrier a)
+        (PoissonPolygons.Pardon.Sweep.capOne PoissonPolygons.Pardon.Sweep.disk.carrier b)) =
+    (∫ (t : ℝ) in a..b,
+        PoissonPolygons.Pardon.chordLength PoissonPolygons.Pardon.Sweep.disk.carrier (Real.exp (-1)) ↑t ^ 2) /
+      4
+PoissonPolygons.Pardon.Sweep.disk_half (a : ℝ) :
+  PoissonPolygons.Pardon.Adjacent PoissonPolygons.Pardon.Sweep.disk (Eq.ge PoissonPolygons.Pardon.Sweep.disk_volume) a
+      (a + Real.pi / 2) ∧
+    PoissonPolygons.Pardon.Sweep.disk.arcMass (Eq.ge PoissonPolygons.Pardon.Sweep.disk_volume) a (a + Real.pi / 2) = 4
+PoissonPolygons.Pardon.Sweep.quarter_optimal (C : ℝ) :
+  (∀ {S : Set PoissonPolygons.Plane},
+      PoissonPolygons.Pardon.BoundedConvex S →
+        1 ≤ MeasureTheory.MeasureSpace.volume.real S →
+          ∀ {a b : ℝ},
+            a ≤ b →
+              MeasureTheory.MeasureSpace.volume.real
+                  (symmDiff (PoissonPolygons.Pardon.Sweep.capOne S a) (PoissonPolygons.Pardon.Sweep.capOne S b)) ≤
+                C * ∫ (t : ℝ) in a..b, PoissonPolygons.Pardon.chordLength S (Real.exp (-1)) ↑t ^ 2) ↔
+    1 / 4 ≤ C
+PoissonPolygons.Pardon.Sweep.half_optimal (C : ℝ) :
+  (∀ {K : PoissonPolygons.Body} {hv : 2 ≤ K.V} {a b : ℝ},
+      PoissonPolygons.Pardon.Adjacent K hv a b → C ≤ K.arcMass hv a b) ↔
+    C ≤ 4
+PoissonPolygons.Pardon.Sweep.central_quarter (K : PoissonPolygons.Body) (hV : K.V = 2)
+  (hs : ∀ z ∈ K.carrier, -z ∈ K.carrier) {a b : ℝ} (ha : a ≤ b) (hb : b ≤ a + Real.pi) :
+  MeasureTheory.MeasureSpace.volume.real
+      (symmDiff (PoissonPolygons.Pardon.Sweep.capOne K.carrier a) (PoissonPolygons.Pardon.Sweep.capOne K.carrier b)) =
+    (∫ (t : ℝ) in a..b, PoissonPolygons.Pardon.chordLength K.carrier (Real.exp (-1)) ↑t ^ 2) / 4
+PoissonPolygons.Pardon.Sweep.central_half (K : PoissonPolygons.Body) (hV : K.V = 2)
+  (hs : ∀ z ∈ K.carrier, -z ∈ K.carrier) {a b : ℝ} (h : PoissonPolygons.Pardon.Adjacent K (Eq.ge hV) a b) :
+  K.arcMass (Eq.ge hV) a b = 4
+PoissonPolygons.Pardon.Sweep.AreaScale.quarter (K : PoissonPolygons.Body) (r : ↑(Set.Icc 0 K.V)) (hr : 0 < ↑r)
+  (hr' : ↑r < K.V) (a b : ℝ) (hab : a ≤ b) :
+  MeasureTheory.MeasureSpace.volume.real
+      (symmDiff (PoissonPolygons.Body.cap (↑a) K r) (PoissonPolygons.Body.cap (↑b) K r)) ≤
+    PoissonPolygons.Pardon.Sweep.AreaScale.mass K r a b / 4
+PoissonPolygons.Pardon.Sweep.AreaScale.quarter_iff (K : PoissonPolygons.Body) (r : ↑(Set.Icc 0 K.V)) (hr : 0 < ↑r)
+  (hr' : ↑r < K.V) {a b : ℝ} (hab : a < b) (hπ : b ≤ a + Real.pi) :
+  MeasureTheory.MeasureSpace.volume.real
+        (symmDiff (PoissonPolygons.Body.cap (↑a) K r) (PoissonPolygons.Body.cap (↑b) K r)) =
+      PoissonPolygons.Pardon.Sweep.AreaScale.mass K r a b / 4 ↔
+    ∃ p, ∀ t ∈ Set.Icc a b, (PoissonPolygons.proj ↑t) p = K.level (↑t) r
+PoissonPolygons.Pardon.Sweep.AreaScale.chord_midpoint (K : PoissonPolygons.Body) (r : ↑(Set.Icc 0 K.V)) (hr : 0 < ↑r)
+  (hr' : ↑r < K.V) {a b : ℝ} (hab : a < b) (p : PoissonPolygons.Plane)
+  (hc : ∀ t ∈ Set.Icc a b, (PoissonPolygons.proj ↑t) p = K.level (↑t) r) (t : ℝ) (ht : t ∈ Set.Icc a b)
+  (x : PoissonPolygons.Plane) (hx : x ∈ K.chord (↑t) r) : p + p - x ∈ K.chord (↑t) r
+PoissonPolygons.Pardon.Sweep.AreaScale.semicircle (K : PoissonPolygons.Body) (r : ↑(Set.Icc 0 K.V)) (hr : 0 < ↑r)
+  (hr' : ↑r < K.V) (a : ℝ) :
+  MeasureTheory.MeasureSpace.volume.real
+        (symmDiff (PoissonPolygons.Body.cap (↑a) K r) (PoissonPolygons.Body.cap (↑(a + Real.pi)) K r)) =
+      PoissonPolygons.Pardon.Sweep.AreaScale.mass K r a (a + Real.pi) / 4 ↔
+    2 * ↑r = K.V ∧ ∃ p, ∀ x ∈ K.carrier, p + p - x ∈ K.carrier
+PoissonPolygons.Pardon.Sweep.AreaScale.bisectors (K : PoissonPolygons.Body) (r : ↑(Set.Icc 0 K.V)) (hr : 0 < ↑r)
+  (hr' : ↑r < K.V) (h : 2 * ↑r = K.V) (a : ℝ) :
+  (4 * K.V ≤ PoissonPolygons.Pardon.Sweep.AreaScale.mass K r a (a + Real.pi) ∧
+      (PoissonPolygons.Pardon.Sweep.AreaScale.mass K r a (a + Real.pi) = 4 * K.V ↔
+        ∃ p, ∀ x ∈ K.carrier, p + p - x ∈ K.carrier)) ∧
+    8 * K.V ≤ PoissonPolygons.Pardon.Sweep.AreaScale.mass K r a (a + 2 * Real.pi) ∧
+      (PoissonPolygons.Pardon.Sweep.AreaScale.mass K r a (a + 2 * Real.pi) = 8 * K.V ↔
+        ∃ p, ∀ x ∈ K.carrier, p + p - x ∈ K.carrier)
+PoissonPolygons.Pardon.Sweep.AreaScale.longer (K : PoissonPolygons.Body) (r : ↑(Set.Icc 0 K.V)) (hr : 0 < ↑r)
+  (hr' : ↑r < K.V) {a b : ℝ} (h : a + Real.pi < b) :
+  MeasureTheory.MeasureSpace.volume.real
+      (symmDiff (PoissonPolygons.Body.cap (↑a) K r) (PoissonPolygons.Body.cap (↑b) K r)) <
+    PoissonPolygons.Pardon.Sweep.AreaScale.mass K r a b / 4
+PoissonPolygons.Pardon.Sweep.Example.original_set :
+  PoissonPolygons.Pardon.Sweep.Example.original.carrier =
+    (convexHull ℝ) (Insert.insert !₂[-6 / 5, 0] (Metric.closedBall 0 1))
+PoissonPolygons.Pardon.Sweep.Example.original_large : Real.pi < PoissonPolygons.Pardon.Sweep.Example.original.V
+PoissonPolygons.Pardon.Sweep.Example.original_asymmetry :
+  ¬∃ c,
+      ∀ x ∈ PoissonPolygons.Pardon.Sweep.Example.original.carrier,
+        c + c - x ∈ PoissonPolygons.Pardon.Sweep.Example.original.carrier
+PoissonPolygons.Pardon.Sweep.Example.original_cap {t : ℝ} (ht : t ∈ Set.Icc (-Real.pi / 4) (Real.pi / 4)) :
+  PoissonPolygons.Body.cap (↑t) PoissonPolygons.Pardon.Sweep.Example.original
+      PoissonPolygons.Pardon.Sweep.Example.target =
+    ⇑(PoissonPolygons.Body.dilate PoissonPolygons.Pardon.Sweep.Example.hscale) ''
+      PoissonPolygons.Body.cap (↑t) PoissonPolygons.Pardon.Sweep.Example.body
+        (PoissonPolygons.Pardon.one PoissonPolygons.Pardon.Sweep.Example.body
+          (LT.lt.le PoissonPolygons.Pardon.Sweep.Example.larger))
+PoissonPolygons.Pardon.Sweep.Example.original_overlap :
+  MeasureTheory.MeasureSpace.volume.real
+      (PoissonPolygons.Body.cap (↑(-Real.pi / 4)) PoissonPolygons.Pardon.Sweep.Example.original
+          PoissonPolygons.Pardon.Sweep.Example.target ∩
+        PoissonPolygons.Body.cap (↑(Real.pi / 4)) PoissonPolygons.Pardon.Sweep.Example.original
+          PoissonPolygons.Pardon.Sweep.Example.target) =
+    Real.pi / 4
+PoissonPolygons.Pardon.Sweep.Example.original_length {t : ℝ} (ht : t ∈ Set.Icc (-Real.pi / 4) (Real.pi / 4)) :
+  Metric.diam (PoissonPolygons.Pardon.Sweep.Example.original.chord (↑t) PoissonPolygons.Pardon.Sweep.Example.target) = 2
+PoissonPolygons.Pardon.Sweep.Example.original_mass :
+  ∫ (t : ℝ) in -Real.pi / 4..Real.pi / 4,
+      Metric.diam
+          (PoissonPolygons.Pardon.Sweep.Example.original.chord (↑t) PoissonPolygons.Pardon.Sweep.Example.target) ^
+        2 =
+    2 * Real.pi
+PoissonPolygons.Pardon.Sweep.Example.half_optimal_large (C : ℝ) :
+  (∀ {K : PoissonPolygons.Body} {hv : 2 < K.V} {a b : ℝ},
+      PoissonPolygons.Pardon.Adjacent K (LT.lt.le hv) a b → C ≤ K.arcMass (LT.lt.le hv) a b) ↔
+    C ≤ 4
+PoissonPolygons.Body.mean_upper :
+  ∃ C,
+    0 < C ∧
+      ∀ (K : PoissonPolygons.Body) (hv : 2 ≤ K.V) (P : MeasureTheory.Measure K.States)
+        [MeasureTheory.IsProbabilityMeasure P],
+        K.IsUnitPoisson P →
+          ∀ (F : K.States → ℝ), F = K.vertices ∨ F = K.areaMissed → ∫ (s : K.States), F s ∂P ≤ C * K.L hv
+PoissonPolygons.Body.mean_lower :
+  ∃ c,
+    0 < c ∧
+      ∀ (T : PoissonPolygons.Body) (hV : 2 ≤ T.V) (P : MeasureTheory.Measure T.States)
+        [MeasureTheory.IsProbabilityMeasure P],
+        T.IsUnitPoisson P →
+          ∀ (X : T.States → ℝ), X = T.vertices ∨ X = T.areaMissed → c * T.L hV ≤ ∫ (s : T.States), X s ∂P
+PoissonPolygons.Body.polygon_variance :
+  ∃ δ,
+    0 < δ ∧
+      ∀ (K : PoissonPolygons.Body) (hv : 2 ≤ K.V) (P : MeasureTheory.Measure K.States)
+        [MeasureTheory.IsProbabilityMeasure P],
+        K.IsUnitPoisson P →
+          ∀ (F : K.States → ℝ), F = K.vertices ∨ F = K.areaMissed → δ * K.L hv ≤ ProbabilityTheory.variance F P
+PoissonPolygons.Body.section9.{u_1} : PoissonPolygons.Pardon.Section9
+PoissonPolygons.Body.remark4_1_poisson.{u_1} (h9 : PoissonPolygons.Pardon.Section9)
+  (hTY : PoissonPolygons.TY.Theorem21Remark22) :
+  ∃ C V₀,
+    0 < C ∧
+      0 < V₀ ∧
+        ∀ (K : PoissonPolygons.Body) (r : ℝ),
+          0 < r →
+            V₀ ≤ r * K.V →
+              ∀ (Ω : Type u_1) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω)
+                [MeasureTheory.IsProbabilityMeasure P] (η : Ω → K.States),
+                Measurable η →
+                  PoissonPolygons.IsPoisson P (K.counting ∘ η)
+                      (ENNReal.ofReal r • MeasureTheory.MeasureSpace.volume.restrict K.carrier) →
+                    ∀ (F : Ω → ℝ),
+                      F = K.vertices ∘ η ∨ F = K.areaMissed ∘ η →
+                        0 < ProbabilityTheory.variance F P ∧
+                          PoissonPolygons.TY.wasserstein P (PoissonPolygons.standardized P F) ≤
+                            ENNReal.ofReal (C / √(∫ (ω : Ω), K.vertices (η ω) ∂P))
+PoissonPolygons.Body.binomial_sample.{u_1} (h9 : PoissonPolygons.Pardon.Section9Full)
+  (h14 : PoissonPolygons.Pardon.Equation14) (h12 : PoissonPolygons.Pardon.Moment2012)
+  (hTY : PoissonPolygons.TY.Theorem21Remark22) (h39 : PoissonPolygons.Pardon.Equation39) :
+  ∃ C m,
+    0 < C ∧
+      2 ≤ m ∧
+        ∀ (n : ℕ),
+          m ≤ n →
+            ∀ (K : PoissonPolygons.Body) (Ω : Type u_1) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω)
+              [MeasureTheory.IsProbabilityMeasure P] (X : Fin n → Ω → PoissonPolygons.Plane),
+              (∀ (i : Fin n), Measurable (X i)) →
+                ProbabilityTheory.iIndepFun X P →
+                  (∀ (i : Fin n), MeasureTheory.Measure.map (X i) P = K.uniformDraw) →
+                    have hull := fun ω => (convexHull ℝ) (Set.range fun i => X i ω);
+                    have N := fun ω => ↑(Set.extremePoints ℝ (hull ω)).ncard;
+                    have A := fun ω => MeasureTheory.MeasureSpace.volume.real (K.carrier \ hull ω);
+                    ∀ (F : Ω → ℝ),
+                      F = N ∨ F = A →
+                        have ν := ∫ (ω : Ω), N ω ∂P;
+                        0 < ν ∧
+                          0 < ProbabilityTheory.variance F P ∧
+                            PoissonPolygons.normalDistance P (PoissonPolygons.standardized P F) ≤ C / √ν ∧
+                              PoissonPolygons.TY.wasserstein P (PoissonPolygons.standardized P F) ≤
+                                ENNReal.ofReal (C / √ν)
+PoissonPolygons.Body.corollary1_2 (h9 : PoissonPolygons.Pardon.Section9Full) (h14 : PoissonPolygons.Pardon.Equation14)
+  (h12 : PoissonPolygons.Pardon.Moment2012) (hTY : PoissonPolygons.TY.Theorem21Remark22)
+  (h39 : PoissonPolygons.Pardon.Equation39) :
+  ∃ C m,
+    0 < C ∧
+      2 ≤ m ∧
+        ∀ (n : ℕ),
+          m ≤ n →
+            ∀ (K : PoissonPolygons.Body) (F : K.States → ℝ),
+              F = K.vertices ∨ F = K.areaMissed →
+                have P := K.iidLaw K.uniformDraw n;
+                have ν := ∫ (s : K.States), K.vertices s ∂P;
+                0 < ν ∧
+                  0 < ProbabilityTheory.variance F P ∧
+                    PoissonPolygons.normalDistance P (PoissonPolygons.standardized P F) ≤ C / √ν ∧
+                      PoissonPolygons.TY.wasserstein P (PoissonPolygons.standardized P F) ≤ ENNReal.ofReal (C / √ν)
+PoissonPolygons.Body.binomial_realization.{u_1} (h9 : PoissonPolygons.Pardon.Section9Full)
+  (h14 : PoissonPolygons.Pardon.Equation14) (h12 : PoissonPolygons.Pardon.Moment2012)
+  (hTY : PoissonPolygons.TY.Theorem21Remark22) (h39 : PoissonPolygons.Pardon.Equation39) :
+  ∃ C m,
+    0 < C ∧
+      2 ≤ m ∧
+        ∀ (n : ℕ),
+          m ≤ n →
+            ∀ (K : PoissonPolygons.Body) (Ω : Type u_1) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω)
+              [MeasureTheory.IsProbabilityMeasure P] (X : Fin n → Ω → PoissonPolygons.Plane),
+              (∀ (i : Fin n), Measurable (X i)) →
+                ProbabilityTheory.iIndepFun X P →
+                  (∀ (i : Fin n), MeasureTheory.Measure.map (X i) P = K.uniformDraw) →
+                    ∀ (F : Ω → ℝ),
+                      F = K.vertices ∘ K.cloud X ∨ F = K.areaMissed ∘ K.cloud X →
+                        have ν := ∫ (ω : Ω), K.vertices (K.cloud X ω) ∂P;
+                        0 < ν ∧
+                          0 < ProbabilityTheory.variance F P ∧
+                            PoissonPolygons.normalDistance P (PoissonPolygons.standardized P F) ≤ C / √ν ∧
+                              PoissonPolygons.TY.wasserstein P (PoissonPolygons.standardized P F) ≤
+                                ENNReal.ofReal (C / √ν)
+PoissonPolygons.Body.poisson_optimal (h9 : PoissonPolygons.Pardon.Section9Full)
+  (h14 : PoissonPolygons.Pardon.Equation14) (hTY : PoissonPolygons.TY.Theorem21Remark22) :
+  ∃ c C v,
+    0 < c ∧
+      0 < C ∧
+        0 < v ∧
+          ∀ (K : PoissonPolygons.Body) (r : ℝ),
+            0 < r →
+              v ≤ r * K.V →
+                ∀ (P : MeasureTheory.Measure K.States) [MeasureTheory.IsProbabilityMeasure P],
+                  PoissonPolygons.IsPoisson P K.counting
+                      (ENNReal.ofReal r • MeasureTheory.MeasureSpace.volume.restrict K.carrier) →
+                    have ν := ∫ (s : K.States), K.vertices s ∂P;
+                    PoissonPolygons.normalDistance P (PoissonPolygons.standardized P K.vertices) ∈
+                      Set.Icc (c / √ν) (C / √ν)
+PoissonPolygons.Body.binomial_optimal (h9 : PoissonPolygons.Pardon.Section9Full)
+  (h14 : PoissonPolygons.Pardon.Equation14) (h12 : PoissonPolygons.Pardon.Moment2012)
+  (h39 : PoissonPolygons.Pardon.Equation39) (hTY : PoissonPolygons.TY.Theorem21Remark22) :
+  ∃ c C m,
+    0 < c ∧
+      0 < C ∧
+        2 ≤ m ∧
+          ∀ (n : ℕ),
+            m ≤ n →
+              ∀ (K : PoissonPolygons.Body),
+                have P := K.iidLaw K.uniformDraw n;
+                have ν := ∫ (s : K.States), K.vertices s ∂P;
+                PoissonPolygons.normalDistance P (PoissonPolygons.standardized P K.vertices) ∈ Set.Icc (c / √ν) (C / √ν)
+PoissonPolygons.Body.intro_moments (h9 : PoissonPolygons.Pardon.Section9Full)
+  (h14 : PoissonPolygons.Pardon.Equation14) :
+  ∃ H v,
+    1 ≤ H ∧
+      2 ≤ v ∧
+        ∀ (K : PoissonPolygons.Body) (r : ℝ),
+          0 < r →
+            v ≤ r * K.V →
+              ∀ (P : MeasureTheory.Measure K.States) [MeasureTheory.IsProbabilityMeasure P],
+                PoissonPolygons.IsPoisson P K.counting
+                    (ENNReal.ofReal r • MeasureTheory.MeasureSpace.volume.restrict K.carrier) →
+                  have ν := ∫ (s : K.States), K.vertices s ∂P;
+                  1 ≤ ν ∧
+                    Real.log (r * K.V) / H ≤ ν ∧
+                      ν ≤ H * (r * K.V) ^ (1 / 3) ∧
+                        ProbabilityTheory.variance K.vertices P ∈ Set.Icc (ν / H) (H * ν) ∧
+                          r * ∫ (s : K.States), K.areaMissed s ∂P ∈ Set.Icc (ν / H) (H * ν) ∧
+                            r ^ 2 * ProbabilityTheory.variance K.areaMissed P ∈ Set.Icc (ν / H) (H * ν)
+PoissonPolygons.Body.poisson_shape (h9 : PoissonPolygons.Pardon.Section9Full) (h14 : PoissonPolygons.Pardon.Equation14)
+  (hs : PoissonPolygons.Pardon.Equation14Sharp) (hTY : PoissonPolygons.TY.Theorem21Remark22)
+  (K : PoissonPolygons.Body) :
+  ∃ a A b B v,
+    0 < a ∧
+      0 < A ∧
+        0 < b ∧
+          0 < B ∧
+            2 ≤ v ∧
+              ∀ (r : ℝ),
+                v ≤ r →
+                  ∀ (P : MeasureTheory.Measure K.States) [MeasureTheory.IsProbabilityMeasure P],
+                    PoissonPolygons.IsPoisson P K.counting
+                        (ENNReal.ofReal r • MeasureTheory.MeasureSpace.volume.restrict K.carrier) →
+                      ∀ (q : ℝ), K.shapeScale r q → K.shapeEstimates P r q a A b B
+PoissonPolygons.Body.binomial_shape (h9 : PoissonPolygons.Pardon.Section9Full) (h14 : PoissonPolygons.Pardon.Equation14)
+  (hs : PoissonPolygons.Pardon.Equation14Sharp) (h12 : PoissonPolygons.Pardon.Moment2012)
+  (h39 : PoissonPolygons.Pardon.Equation39) (hTY : PoissonPolygons.TY.Theorem21Remark22) (K : PoissonPolygons.Body)
+  (hK : K.V = 1) :
+  ∃ a A b B m,
+    0 < a ∧
+      0 < A ∧
+        0 < b ∧
+          0 < B ∧
+            2 ≤ m ∧ ∀ (n : ℕ), m ≤ n → ∀ (q : ℝ), K.shapeScale (↑n) q → K.shapeEstimates (K.binLaw n) (↑n) q a A b B
+PoissonPolygons.Body.poisson_extrema (h9 : PoissonPolygons.Pardon.Section9Full)
+  (h14 : PoissonPolygons.Pardon.Equation14) (hs : PoissonPolygons.Pardon.Equation14Sharp)
+  (hTY : PoissonPolygons.TY.Theorem21Remark22) :
+  ∃ a A b B v,
+    0 < a ∧
+      0 < A ∧
+        0 < b ∧
+          0 < B ∧
+            2 ≤ v ∧
+              ∀ (r : ℝ),
+                v ≤ r →
+                  have D :=
+                    PoissonPolygons.Body.vertexRange fun K =>
+                      K.poiMix (MeasureTheory.MeasureSpace.volume.restrict K.carrier) r.toNNReal;
+                  InfSet.sInf D ∈ Set.Icc (a / r ^ (1 / 6)) (A / r ^ (1 / 6)) ∧
+                    SupSet.sSup D ∈ Set.Icc (b / √(Real.log r)) (B / √(Real.log r))
+PoissonPolygons.Body.binomial_extrema (h9 : PoissonPolygons.Pardon.Section9Full)
+  (h14 : PoissonPolygons.Pardon.Equation14) (hs : PoissonPolygons.Pardon.Equation14Sharp)
+  (h12 : PoissonPolygons.Pardon.Moment2012) (h39 : PoissonPolygons.Pardon.Equation39)
+  (hTY : PoissonPolygons.TY.Theorem21Remark22) :
+  ∃ a A b B m,
+    0 < a ∧
+      0 < A ∧
+        0 < b ∧
+          0 < B ∧
+            2 ≤ m ∧
+              ∀ (n : ℕ),
+                m ≤ n →
+                  have D := PoissonPolygons.Body.vertexRange fun K => K.binLaw n;
+                  InfSet.sInf D ∈ Set.Icc (a / ↑n ^ (1 / 6)) (A / ↑n ^ (1 / 6)) ∧
+                    SupSet.sSup D ∈ Set.Icc (b / √(Real.log ↑n)) (B / √(Real.log ↑n))
+PoissonPolygons.Body.Growth.prescribed (h9 : PoissonPolygons.Pardon.Section9Full)
+  (h14 : PoissonPolygons.Pardon.Equation14) (h12 : PoissonPolygons.Pardon.Moment2012)
+  (h39 : PoissonPolygons.Pardon.Equation39) (hTY : PoissonPolygons.TY.Theorem21Remark22) (K : PoissonPolygons.Body)
+  (P : ℝ → MeasureTheory.Measure K.States)
+  (hp :
+    ∀ (r : ℝ),
+      0 < r →
+        MeasureTheory.IsProbabilityMeasure (P r) ∧
+          PoissonPolygons.IsPoisson (P r) K.counting
+            (ENNReal.ofReal r • MeasureTheory.MeasureSpace.volume.restrict K.carrier))
+  {g : ℝ → ℝ} (hs : PoissonPolygons.Body.Growth.Stable K.V g)
+  (h : PoissonPolygons.Body.Growth.Comparable (PoissonPolygons.Body.Growth.binMean K) fun n => g ↑n) :
+  PoissonPolygons.Body.Growth.Comparable (fun r => PoissonPolygons.Body.Growth.mean K (P r)) g ∧
+    (PoissonPolygons.Body.Growth.Rates K P fun r => 1 / √(g r)) ∧
+      PoissonPolygons.Body.Growth.Rates K (PoissonPolygons.Body.Growth.bin K) fun n => 1 / √(g ↑n)
+PoissonPolygons.Body.Growth.intermediate (h9 : PoissonPolygons.Pardon.Section9Full)
+  (h14 : PoissonPolygons.Pardon.Equation14) (h12 : PoissonPolygons.Pardon.Moment2012)
+  (h39 : PoissonPolygons.Pardon.Equation39) (hTY : PoissonPolygons.TY.Theorem21Remark22) (K : PoissonPolygons.Body)
+  (P : ℝ → MeasureTheory.Measure K.States)
+  (hp :
+    ∀ (r : ℝ),
+      0 < r →
+        MeasureTheory.IsProbabilityMeasure (P r) ∧
+          PoissonPolygons.IsPoisson (P r) K.counting
+            (ENNReal.ofReal r • MeasureTheory.MeasureSpace.volume.restrict K.carrier))
+  (β γ : ℝ)
+  (h :
+    PoissonPolygons.Body.Growth.Comparable (PoissonPolygons.Body.Growth.binMean K) fun n =>
+      PoissonPolygons.Body.Growth.profile β γ ↑n) :
+  PoissonPolygons.Body.Growth.Comparable (fun r => PoissonPolygons.Body.Growth.mean K (P r))
+      (PoissonPolygons.Body.Growth.profile β γ) ∧
+    PoissonPolygons.Body.Growth.Rates K P (PoissonPolygons.Body.Growth.profile (-β / 2) (-γ / 2)) ∧
+      PoissonPolygons.Body.Growth.Rates K (PoissonPolygons.Body.Growth.bin K) fun n =>
+        PoissonPolygons.Body.Growth.profile (-β / 2) (-γ / 2) ↑n
+PoissonPolygons.Body.Growth.oscillating (h9 : PoissonPolygons.Pardon.Section9Full)
+  (h14 : PoissonPolygons.Pardon.Equation14) (h12 : PoissonPolygons.Pardon.Moment2012)
+  (h39 : PoissonPolygons.Pardon.Equation39) (hTY : PoissonPolygons.TY.Theorem21Remark22) (K : PoissonPolygons.Body)
+  (P : ℝ → MeasureTheory.Measure K.States)
+  (hp :
+    ∀ (r : ℝ),
+      0 < r →
+        MeasureTheory.IsProbabilityMeasure (P r) ∧
+          PoissonPolygons.IsPoisson (P r) K.counting
+            (ENNReal.ofReal r • MeasureTheory.MeasureSpace.volume.restrict K.carrier))
+  (hn : ¬∃ α, PoissonPolygons.Body.Growth.Exponent (PoissonPolygons.Body.Growth.binMean K) (fun n => ↑n) α) :
+  (¬∃ α, PoissonPolygons.Body.Growth.Exponent (fun r => PoissonPolygons.Body.Growth.mean K (P r)) id α) ∧
+    (¬∃ β,
+          PoissonPolygons.Body.Growth.Exponent (fun r => PoissonPolygons.Body.Growth.distance K K.vertices (P r)) id
+            β) ∧
+      ¬∃ β,
+          PoissonPolygons.Body.Growth.Exponent
+            (fun n => PoissonPolygons.Body.Growth.distance K K.vertices (PoissonPolygons.Body.Growth.bin K n))
+            (fun n => ↑n) β
+PoissonPolygons.Body.real_poisson (K : PoissonPolygons.Body) (hv : K.V = 1) (n : NNReal) :
+  PoissonPolygons.IsPoisson (K.poiMix (MeasureTheory.MeasureSpace.volume.restrict K.carrier) n) K.counting
+    (ENNReal.ofReal ↑n • MeasureTheory.MeasureSpace.volume.restrict K.carrier)
+PoissonPolygons.Body.cloud_pts.{u_1} (K : PoissonPolygons.Body) {Ω : Type u_1} [MeasurableSpace Ω]
+  {P : MeasureTheory.Measure Ω} {n : ℕ} (X : Fin n → Ω → PoissonPolygons.Plane) (hm : ∀ (i : Fin n), Measurable (X i))
+  (hu : ∀ (i : Fin n), MeasureTheory.Measure.map (X i) P = K.uniformDraw) :
+  ∀ᵐ (ω : Ω) ∂P, ↑(↑(K.cloud X ω)).pts = Set.range fun i => X i ω
+PoissonPolygons.Body.mecke (K : PoissonPolygons.Body) (hv : K.V = 1) (r : NNReal) :
+  ∫ (s : K.States), K.vertices s ∂K.poiMix (MeasureTheory.MeasureSpace.volume.restrict K.carrier) r =
+    ↑r * ∫ (s : K.States), K.areaMissed s ∂K.poiMix (MeasureTheory.MeasureSpace.volume.restrict K.carrier) r
+PoissonPolygons.Body.missed_antitone (K : PoissonPolygons.Body) (hv : K.V = 1) {r s : NNReal} (hrs : r ≤ s) :
+  ∫ (x : K.States), K.areaMissed x ∂K.poiMix (MeasureTheory.MeasureSpace.volume.restrict K.carrier) s ≤
+    ∫ (x : K.States), K.areaMissed x ∂K.poiMix (MeasureTheory.MeasureSpace.volume.restrict K.carrier) r
+PoissonPolygons.Pardon.single_compact :
+  ∃ F,
+    IsCompact F ∧
+      ∀ (K : PoissonPolygons.Body) (hv : 2 ≤ K.V) (a : Real.Angle),
+        ∃ T,
+          ∃ S ∈ F,
+            LinearMap.det (PoissonPolygons.Pardon.lin T) = 1 ∧
+              PoissonPolygons.Pardon.normalized S ∧
+                ↑S = ⇑T '' PoissonPolygons.Body.cap a K (K.oneArea hv) ∧
+                  ⇑T '' K.chord a (K.oneArea hv) = {u | u.ofLp 1 = 0 ∧ u.ofLp 0 ∈ Set.Icc 0 1}
+PoissonPolygons.Body.IsUnitPoisson.depth_process {K : PoissonPolygons.Body} {P : MeasureTheory.Measure K.States}
+  (hp : K.IsUnitPoisson P) (a : Real.Angle) :
+  PoissonPolygons.IsPoisson P (K.depthProcess a) (MeasureTheory.MeasureSpace.volume.restrict (Set.Icc 0 K.V))
+PoissonPolygons.Body.IsUnitPoisson.post_first {K : PoissonPolygons.Body} {P : MeasureTheory.Measure K.States}
+  [MeasureTheory.IsProbabilityMeasure P] (hp : K.IsUnitPoisson P) (a : Real.Angle)
+  (f : ℝ → MeasureTheory.Measure ℝ → ENNReal) (hf : Measurable (Function.uncurry f)) :
+  ∫⁻ (s : K.States),
+      f (PoissonPolygons.Body.Strip.R a s)
+        ((K.depthProcess a s).restrict (Set.Ioi (PoissonPolygons.Body.Strip.R a s))) ∂P =
+    ∫⁻ (r : ℝ),
+      ∫⁻ (t : K.States),
+        f r (K.depthProcess a (K.afterDepth a r t)) ∂P ∂MeasureTheory.Measure.map (PoissonPolygons.Body.Strip.R a) P
+PoissonPolygons.Body.convention_robust {C : ℝ} (hC : 0 ≤ C) (K : PoissonPolygons.Body) {r : ℝ} (hr : 0 < r)
+  {P : MeasureTheory.Measure K.States} [MeasureTheory.IsProbabilityMeasure P]
+  (hp :
+    PoissonPolygons.IsPoisson P K.counting (ENNReal.ofReal r • MeasureTheory.MeasureSpace.volume.restrict K.carrier))
+  {F G : K.States → ℝ} (hF : F = K.vertices ∨ F = fun s => r * K.areaMissed s) (hg : Measurable G)
+  (he : ∀ (s : K.States), 3 ≤ (↑s).pts.card → F s = G s)
+  (hb : ∀ (s : K.States), (↑s).pts.card < 3 → |G s| ≤ C * (r * K.V)) :
+  have n := r * K.V;
+  have D := 10 * (C + 2) ^ 2 * PoissonPolygons.Moments.polyC 6;
+  MeasureTheory.MemLp G 2 P ∧
+    |∫ (s : K.States), F s ∂P - ∫ (s : K.States), G s ∂P| ≤ D * Real.exp (-n / 2) ∧
+      |∫ (s : K.States), F s ^ 2 ∂P - ∫ (s : K.States), G s ^ 2 ∂P| ≤ D * Real.exp (-n / 2) ∧
+        |ProbabilityTheory.variance F P - ProbabilityTheory.variance G P| ≤ D * Real.exp (-n / 2)
+PoissonPolygons.Body.poisson_dry (K : PoissonPolygons.Body) (hv : K.V = 1) {n : ℕ} (hn : 6 ≤ n)
+  (ht : 2 * PoissonPolygons.Body.wetLevel n < 1) :
+  (K.poissonLaw n) (K.missesDry (2 * PoissonPolygons.Body.wetLevel n)) ≤ ENNReal.ofReal (3080 / ↑n ^ 3)
+PoissonPolygons.Transfer.standardized_pair.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {X Y : Ω → ℝ} (hx : MeasureTheory.MemLp X 2 P) (hy : MeasureTheory.MemLp Y 2 P)
+  (hu : 0 < ProbabilityTheory.variance X P) (hv : 0 < ProbabilityTheory.variance Y P) {S : Set Ω} (hs : MeasurableSet S)
+  (hz : ∀ ω ∉ S, X ω = Y ω) :
+  PoissonPolygons.Transfer.dW P (PoissonPolygons.standardized P X) (PoissonPolygons.standardized P Y) ≤
+    ENNReal.ofReal
+      ((√(3 *
+                  (ProbabilityTheory.variance X P + ProbabilityTheory.variance Y P +
+                    (∫ (ω : Ω), X ω ∂P - ∫ (ω : Ω), Y ω ∂P) ^ 2) *
+                P.real S) +
+            |∫ (ω : Ω), X ω ∂P - ∫ (ω : Ω), Y ω ∂P| +
+          |√(ProbabilityTheory.variance X P) - √(ProbabilityTheory.variance Y P)|) /
+        √(ProbabilityTheory.variance Y P))
+PoissonPolygons.Body.Growth.deficit_area_rates (h9 : PoissonPolygons.Pardon.Section9Full)
+  (h14 : PoissonPolygons.Pardon.Equation14) (h12 : PoissonPolygons.Pardon.Moment2012)
+  (h39 : PoissonPolygons.Pardon.Equation39) (hTY : PoissonPolygons.TY.Theorem21Remark22) (K : PoissonPolygons.Body)
+  (P : ℝ → MeasureTheory.Measure K.States)
+  (hp :
+    ∀ (r : ℝ),
+      0 < r →
+        MeasureTheory.IsProbabilityMeasure (P r) ∧
+          PoissonPolygons.IsPoisson (P r) K.counting
+            (ENNReal.ofReal r • MeasureTheory.MeasureSpace.volume.restrict K.carrier))
+  {h : ℝ → ℝ} {δ : ℝ} (hδ : 0 < δ) (hh : ∀ t ∈ Set.Ioo 0 δ, 0 < h t) (hd : ContDiffOn ℝ 1 h (Set.Ioo 0 δ))
+  (hm : ∃ ε, 0 < ε ∧ MonotoneOn (PoissonPolygons.Body.Growth.tube h) (Set.Ioo 0 ε))
+  (hl : Filter.Tendsto (fun t => PoissonPolygons.Body.Growth.tube h t / t) (nhdsWithin 0 (Set.Ioi 0)) Filter.atTop)
+  (hb :
+    PoissonPolygons.Body.Growth.Comparable
+      (fun n => ∫ (s : K.States), K.areaMissed s ∂PoissonPolygons.Body.Growth.bin K n) fun n => h (K.V / ↑n)) :
+  PoissonPolygons.Body.Growth.Comparable (fun r => PoissonPolygons.Body.Growth.mean K (P r))
+      (PoissonPolygons.Body.Growth.growth h) ∧
+    (PoissonPolygons.Body.Growth.Rates K P fun r => 1 / √(PoissonPolygons.Body.Growth.growth h r)) ∧
+      PoissonPolygons.Body.Growth.Rates K (PoissonPolygons.Body.Growth.bin K) fun n =>
+        1 / √(PoissonPolygons.Body.Growth.growth h ↑n)
+
+II. EXPLICIT INPUTS (FIRST TWO FOR THE POISSON THEOREM)
+
+
+1. PoissonPolygons.Preliminaries.Comparison
+
+def PoissonPolygons.Pardon.Section9.{u_1} : Prop :=
+∃ c C V₀,
+  0 < c ∧
+    0 < C ∧
+      0 < V₀ ∧
+        ∀ (S : Set PoissonPolygons.Plane),
+          PoissonPolygons.Pardon.BoundedConvex S →
+            V₀ ≤ MeasureTheory.MeasureSpace.volume.real S →
+              ∀ (Ω : Type u_1) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω)
+                [MeasureTheory.IsProbabilityMeasure P] (η : Ω → PoissonPolygons.Config),
+                PoissonPolygons.Pardon.PolygonProcess S P η →
+                  ∀ (X : Ω → ℝ),
+                    X = PoissonPolygons.Pardon.polygonN ∘ η ∨ X = PoissonPolygons.Pardon.polygonA S ∘ η →
+                      have L := (PoissonPolygons.Pardon.tangentMeasure S).real Set.univ;
+                      ∫ (ω : Ω), X ω ∂P ∈ Set.Icc (c * L) (C * L) ∧ c * L ≤ ProbabilityTheory.variance X P
+
+2. PoissonPolygons.Preliminaries.TrauthweinYukich
+
+def PoissonPolygons.TY.Theorem21Remark22.{u_5, u_6, u_7, u_8} : Prop :=
+∀ (X : Type u_5) (M : Type u_6) (Y : Type u_7) (Ω : Type u_8) [inst : MeasurableSpace X] [inst_1 : MeasurableSpace M]
+  [inst_2 : MeasurableSpace Y] [inst_3 : MeasurableSpace Ω] (ν : MeasureTheory.Measure X) [MeasureTheory.SigmaFinite ν]
+  (Q : MeasureTheory.Measure M) [MeasureTheory.IsProbabilityMeasure Q] (e : X × M ≃ᵐ Y) (P : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure P] (N : Ω → MeasureTheory.Measure Y) (f : MeasureTheory.Measure Y → ℝ),
+  have intensity := MeasureTheory.Measure.map (⇑e) (ν.prod Q);
+  have F := f ∘ N;
+  have v := ProbabilityTheory.variance F P;
+  have U := PoissonPolygons.TY.firstMoment Q e P N f 4;
+  have W := PoissonPolygons.TY.secondFourth Q e P N f;
+  have T := PoissonPolygons.TY.firstMoment Q e P N f 3;
+  PoissonPolygons.IsPoisson P N intensity →
+    (Measurable fun m => f ↑m) →
+      MeasureTheory.MemLp F 2 P →
+        ∫ (ω : Ω), F ω ∂P = 0 →
+          MeasureTheory.Integrable (fun p => PoissonPolygons.TY.D N f p.1 p.2 ^ 2) (intensity.prod P) →
+            PoissonPolygons.TY.wasserstein P F ≤
+                ENNReal.ofReal √(2 / Real.pi) * PoissonPolygons.TY.γ₀ P F +
+                      ENNReal.ofReal √(2 / Real.pi) * PoissonPolygons.TY.γ₁ ν U W +
+                    ENNReal.ofReal (1 / √(2 * Real.pi)) * PoissonPolygons.TY.γ₂ ν W +
+                  PoissonPolygons.TY.γ₃ ν T ∧
+              ENNReal.ofReal (PoissonPolygons.normalDistance P F) ≤
+                  PoissonPolygons.TY.γ₀ P F + PoissonPolygons.TY.γ₁ ν U W + PoissonPolygons.TY.γ₂ ν W / 2 +
+                        PoissonPolygons.TY.γ₄ ν U +
+                      PoissonPolygons.TY.γ₅ ν W +
+                    PoissonPolygons.TY.γ₆ ν U W ∧
+                (0 < v →
+                  PoissonPolygons.TY.wasserstein P (PoissonPolygons.standardized P F) ≤
+                      ENNReal.ofReal √(2 / Real.pi) * (ENNReal.ofReal v)⁻¹ * PoissonPolygons.TY.γ₁ ν U W +
+                          ENNReal.ofReal (1 / √(2 * Real.pi)) * (ENNReal.ofReal v)⁻¹ * PoissonPolygons.TY.γ₂ ν W +
+                        ENNReal.ofReal v ^ (-3 / 2) * PoissonPolygons.TY.γ₃ ν T ∧
+                    ENNReal.ofReal (PoissonPolygons.normalDistance P (PoissonPolygons.standardized P F)) ≤
+                      PoissonPolygons.TY.kNumerator ν U W / ENNReal.ofReal v)
+
+PoissonPolygons.Preliminaries.Comparison
+
+def PoissonPolygons.Pardon.Section9Full.{u_1} : Prop :=
+∃ c C V₀,
+  0 < c ∧
+    0 < C ∧
+      0 < V₀ ∧
+        ∀ (S : Set PoissonPolygons.Plane),
+          PoissonPolygons.Pardon.BoundedConvex S →
+            V₀ ≤ MeasureTheory.MeasureSpace.volume.real S →
+              ∀ (Ω : Type u_1) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω)
+                [MeasureTheory.IsProbabilityMeasure P] (η : Ω → PoissonPolygons.Config),
+                PoissonPolygons.Pardon.PolygonProcess S P η →
+                  ∀ (X : Ω → ℝ),
+                    X = PoissonPolygons.Pardon.polygonN ∘ η ∨ X = PoissonPolygons.Pardon.polygonA S ∘ η →
+                      have L := (PoissonPolygons.Pardon.tangentMeasure S).real Set.univ;
+                      ∫ (ω : Ω), X ω ∂P ∈ Set.Icc (c * L) (C * L) ∧
+                        ProbabilityTheory.variance X P ∈ Set.Icc (c * L) (C * L)
+
+PoissonPolygons.Preliminaries.Comparison
+
+def PoissonPolygons.Pardon.Equation14.{u_1} : Prop :=
+∃ c C V₀,
+  0 < c ∧
+    0 < C ∧
+      0 < V₀ ∧
+        ∀ (S : Set PoissonPolygons.Plane),
+          PoissonPolygons.Pardon.BoundedConvex S →
+            V₀ ≤ MeasureTheory.MeasureSpace.volume.real S →
+              ∀ (Ω : Type u_1) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω)
+                [MeasureTheory.IsProbabilityMeasure P] (η : Ω → PoissonPolygons.Config),
+                PoissonPolygons.Pardon.PolygonProcess S P η →
+                  ∫ (ω : Ω), PoissonPolygons.Pardon.polygonA S (η ω) ∂P ∈
+                    Set.Icc (c * Real.log (MeasureTheory.MeasureSpace.volume.real S))
+                      (C * MeasureTheory.MeasureSpace.volume.real S ^ (1 / 3))
+
+PoissonPolygons.Preliminaries.RateComparison
+
+def PoissonPolygons.Pardon.Moment2012.{u_1} : Prop :=
+∀ (δ : ℝ),
+  0 < δ →
+    ∃ C n₀,
+      0 < C ∧
+        0 < n₀ ∧
+          ∀ (n : ℕ),
+            n₀ ≤ n →
+              ∀ (S : Set PoissonPolygons.Plane),
+                PoissonPolygons.Pardon.BoundedConvex S →
+                  MeasureTheory.MeasureSpace.volume.real S = ↑n →
+                    ∀ (T : PoissonPolygons.Body),
+                      T.carrier = closure S →
+                        ∀ (Ω : Type u_1) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω)
+                          [MeasureTheory.IsProbabilityMeasure P] (η : Ω → PoissonPolygons.Config),
+                          PoissonPolygons.Pardon.PolygonProcess S P η →
+                            ∀ (F : PoissonPolygons.Config → ℝ),
+                              F = PoissonPolygons.Pardon.polygonN ∨ F = PoissonPolygons.Pardon.polygonA S →
+                                have I :=
+                                  T.iidLaw
+                                    ((MeasureTheory.MeasureSpace.volume S)⁻¹ •
+                                      MeasureTheory.MeasureSpace.volume.restrict S)
+                                    n;
+                                have X := F ∘ Subtype.val;
+                                have Y := F ∘ η;
+                                |∫ (s : T.States), X s ∂I - ∫ (s : Ω), Y s ∂P| ≤ C * ↑n ^ (-1 + δ) * ∫ (s : Ω), Y s ∂P ∧
+                                  |ProbabilityTheory.variance X I - ProbabilityTheory.variance Y P| ≤
+                                    C * ↑n ^ (-1 + δ) *
+                                      Max.max ((∫ (s : Ω), Y s ∂P) ^ 2) (ProbabilityTheory.variance Y P)
+
+PoissonPolygons.Preliminaries.CountTV
+
+def PoissonPolygons.Pardon.Equation39 : Prop :=
+∀ (n : ℕ),
+  ∀ p ≤ 1,
+    ∑' (k : ℕ),
+        |(PoissonPolygons.Body.binMass (↑p) (1 - ↑p) n k).toReal - ((ProbabilityTheory.poissonPMF (↑n * p)) k).toReal| ≤
+      2 * ↑p
+
+PoissonPolygons.Preliminaries.ExtremalShape
+
+def PoissonPolygons.Pardon.Equation14Sharp.{u_1} : Prop :=
+∀ (S : Set PoissonPolygons.Plane),
+  IsCompact S →
+    Convex ℝ S →
+      (interior S).Nonempty →
+        ∃ c C v,
+          0 < c ∧
+            0 < C ∧
+              0 < v ∧
+                ∀ (r : ℝ) (hr : 0 < r),
+                  have D := ⇑(PoissonPolygons.Body.dilate hr) '' S;
+                  v ≤ MeasureTheory.MeasureSpace.volume.real D →
+                    ∀ (Ω : Type u_1) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω)
+                      [MeasureTheory.IsProbabilityMeasure P] (η : Ω → PoissonPolygons.Config),
+                      PoissonPolygons.Pardon.PolygonProcess D P η →
+                        have E := ∫ (ω : Ω), PoissonPolygons.Pardon.polygonA D (η ω) ∂P;
+                        (PoissonPolygons.Pardon.Curved S → c * MeasureTheory.MeasureSpace.volume.real D ^ (1 / 3) ≤ E) ∧
+                          (PoissonPolygons.Pardon.Polygonal S →
+                            E ≤ C * Real.log (MeasureTheory.MeasureSpace.volume.real D))
+
+III. PROJECT DEFINITIONS IN THE STATEMENTS AND HYPOTHESES
+
+
+PoissonPolygons.Preliminaries.CapIntegration
+
+structure PoissonPolygons.Body : Type
+number of parameters: 0
+fields:
+  PoissonPolygons.Body.carrier : Set PoissonPolygons.Plane
+  PoissonPolygons.Body.compact : IsCompact self.carrier
+  PoissonPolygons.Body.convex : Convex ℝ self.carrier
+  PoissonPolygons.Body.full : (interior self.carrier).Nonempty
+constructor:
+  PoissonPolygons.Body.mk (carrier : Set PoissonPolygons.Plane) (compact : IsCompact carrier)
+    (convex : Convex ℝ carrier) (full : (interior carrier).Nonempty) : PoissonPolygons.Body
+
+PoissonPolygons.Preliminaries.Partition
+
+structure PoissonPolygons.Body.Division (K : PoissonPolygons.Body) (hv : 2 ≤ K.V) : Type
+number of parameters: 2
+fields:
+  PoissonPolygons.Body.Division.a : ℕ → ℝ
+  PoissonPolygons.Body.Division.start : self.a 0 = 0
+  PoissonPolygons.Body.Division.step : ∀ (i : ℕ), PoissonPolygons.Pardon.Adjacent K hv (self.a i) (self.a (i + 1))
+  PoissonPolygons.Body.Division.m : ℕ
+  PoissonPolygons.Body.Division.before : ∀ i < self.m, self.a i < 2 * Real.pi
+  PoissonPolygons.Body.Division.stop : 2 * Real.pi ≤ self.a self.m
+constructor:
+  PoissonPolygons.Body.Division.mk {K : PoissonPolygons.Body} {hv : 2 ≤ K.V} (a : ℕ → ℝ) (start : a 0 = 0)
+    (step : ∀ (i : ℕ), PoissonPolygons.Pardon.Adjacent K hv (a i) (a (i + 1))) (m : ℕ)
+    (before : ∀ i < m, a i < 2 * Real.pi) (stop : 2 * Real.pi ≤ a m) : K.Division hv
+
+PoissonPolygons.Preliminaries.Restricted
+
+def PoissonPolygons.Body.Division.A : {K : PoissonPolygons.Body} →
+  {hV : 2 ≤ K.V} → (d : K.Division hV) → Fin d.m → K.States → ℝ :=
+fun {K} {hV} d i s => d.localArea i (↑s).pts
+
+PoissonPolygons.Preliminaries.Partition
+
+def PoissonPolygons.Body.Division.I : {K : PoissonPolygons.Body} →
+  {hv : 2 ≤ K.V} → (d : K.Division hv) → Fin d.m → Set Real.Angle :=
+fun {K} {hv} d i => (fun t => ↑t) '' Set.Ico (d.a ↑i) (Min.min (d.a (↑i + 1)) (2 * Real.pi))
+
+PoissonPolygons.Preliminaries.Restricted
+
+def PoissonPolygons.Body.Division.N : {K : PoissonPolygons.Body} →
+  {hV : 2 ≤ K.V} → (d : K.Division hV) → Fin d.m → K.States → ℝ :=
+fun {K} {hV} d i s => d.localCount i (↑s).pts
+
+PoissonPolygons.Preliminaries.Partition
+
+@[reducible] def PoissonPolygons.Body.Division.a : {K : PoissonPolygons.Body} →
+  {hv : 2 ≤ K.V} → K.Division hv → ℕ → ℝ :=
+fun K hv self => self.1
+
+PoissonPolygons.Preliminaries.LocalArea
+
+def PoissonPolygons.Body.Division.area : {K : PoissonPolygons.Body} →
+  {hV : 2 ≤ K.V} → (d : K.Division hV) → Fin d.m → PoissonPolygons.Polygon → ℝ :=
+fun {K} {hV} d i Q => (MeasureTheory.MeasureSpace.volume.restrict K.carrier).real (d.piece i Q)
+
+PoissonPolygons.Preliminaries.FullHull
+
+def PoissonPolygons.Body.Division.localArea : {K : PoissonPolygons.Body} →
+  {hV : 2 ≤ K.V} → (d : K.Division hV) → Fin d.m → Finset PoissonPolygons.Plane → ℝ :=
+fun {K} {hV} d i s =>
+  if hf : (interior ((convexHull ℝ) ↑s)).Nonempty then d.area i (PoissonPolygons.asPolygon s hf) else K.missed s / ↑d.m
+
+PoissonPolygons.Preliminaries.LocalCount
+
+def PoissonPolygons.Body.Division.localCount : {K : PoissonPolygons.Body} →
+  {hV : 2 ≤ K.V} → (d : K.Division hV) → Fin d.m → Finset PoissonPolygons.Plane → ℝ :=
+fun {K} {hV} d i s =>
+  if (interior ((convexHull ℝ) ↑s)).Nonempty then ↑{θ | PoissonPolygons.SideNormal s θ ∧ θ ∈ d.I i}.ncard
+  else ↑(PoissonPolygons.vertexCount s) / ↑d.m
+
+PoissonPolygons.Preliminaries.Partition
+
+@[reducible] def PoissonPolygons.Body.Division.m : {K : PoissonPolygons.Body} → {hv : 2 ≤ K.V} → K.Division hv → ℕ :=
+fun K hv self => self.4
+
+PoissonPolygons.Preliminaries.LocalArea
+
+def PoissonPolygons.Body.Division.piece : {K : PoissonPolygons.Body} →
+  {hV : 2 ≤ K.V} → (d : K.Division hV) → Fin d.m → PoissonPolygons.Polygon → Set PoissonPolygons.Plane :=
+fun {K} {hV} d i Q => Prod.mk Q ⁻¹' d.sector i
+
+PoissonPolygons.Preliminaries.LocalArea
+
+def PoissonPolygons.Body.Division.sector : {K : PoissonPolygons.Body} →
+  {hV : 2 ≤ K.V} → (d : K.Division hV) → Fin d.m → Set (PoissonPolygons.Polygon × PoissonPolygons.Plane) :=
+fun {K} {hV} d i => Subtype.val '' (PoissonPolygons.Polygon.initial ⁻¹' d.I i)
+
+PoissonPolygons.Preliminaries.Domain
+
+def PoissonPolygons.Body.FirstBounds.{u_1} : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] →
+    PoissonPolygons.Body →
+      {m : ℕ} →
+        (PoissonPolygons.Plane → Ω → Ω) →
+          (Fin m → Ω → ℝ) → MeasureTheory.Measure Ω → ℝ → ℝ → (Fin m → Real.Angle) → Prop :=
+fun {Ω} [MeasurableSpace Ω] K {m} τ H P ε M α =>
+  ∀ (i : Fin m),
+    ∀ᵐ (x : PoissonPolygons.Plane) ∂MeasureTheory.MeasureSpace.volume.restrict K.carrier,
+      MeasureTheory.MemLp (PoissonPolygons.delta τ (H i) x) 4 P ∧
+        MeasureTheory.lpNorm (PoissonPolygons.delta τ (H i) x) 4 P ≤ M * K.weight ε (α i) x
+
+PoissonPolygons.Preliminaries.SimplePoisson
+
+structure PoissonPolygons.Body.IsUnitPoisson (K : PoissonPolygons.Body) (P : MeasureTheory.Measure K.States) : Prop
+number of parameters: 2
+fields:
+  PoissonPolygons.Body.IsUnitPoisson.independent : PoissonPolygons.IndependentCounts P K.counting
+  PoissonPolygons.Body.IsUnitPoisson.finite : ∀ (A : Set PoissonPolygons.Plane),
+      MeasurableSet A →
+        ∀ (n : ℕ),
+          P {s | (K.counting s) A = ↑n} =
+            (ProbabilityTheory.poissonPMF ((MeasureTheory.MeasureSpace.volume.restrict K.carrier) A).toNNReal) n
+constructor:
+  PoissonPolygons.Body.IsUnitPoisson.mk {K : PoissonPolygons.Body} {P : MeasureTheory.Measure K.States}
+    (independent : PoissonPolygons.IndependentCounts P K.counting)
+    (finite :
+      ∀ (A : Set PoissonPolygons.Plane),
+        MeasurableSet A →
+          ∀ (n : ℕ),
+            P {s | (K.counting s) A = ↑n} =
+              (ProbabilityTheory.poissonPMF ((MeasureTheory.MeasureSpace.volume.restrict K.carrier) A).toNNReal) n) :
+    K.IsUnitPoisson P
+
+PoissonPolygons.Preliminaries.Domain
+
+def PoissonPolygons.Body.SecondBounds.{u_1} : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] →
+    PoissonPolygons.Body →
+      {m : ℕ} →
+        (PoissonPolygons.Plane → Ω → Ω) →
+          (Fin m → Ω → ℝ) → MeasureTheory.Measure Ω → ℝ → ℝ → (Fin m → Real.Angle) → Prop :=
+fun {Ω} [MeasurableSpace Ω] K {m} τ H P ε M α =>
+  ∀ (i : Fin m),
+    ∀ᵐ (p :
+      PoissonPolygons.Plane ×
+        PoissonPolygons.Plane) ∂(MeasureTheory.MeasureSpace.volume.restrict K.carrier).prod
+        (MeasureTheory.MeasureSpace.volume.restrict K.carrier),
+      MeasureTheory.MemLp (PoissonPolygons.delta₂ τ (H i) p.1 p.2) 4 P ∧
+        MeasureTheory.lpNorm (PoissonPolygons.delta₂ τ (H i) p.1 p.2) 4 P ≤
+          M * K.weight ε (α i) p.1 * K.weight ε (α i) p.2
+
+PoissonPolygons.Preliminaries.Restricted
+
+@[reducible] def PoissonPolygons.Body.States : PoissonPolygons.Body → Type :=
+fun K => ↑(PoissonPolygons.Config.supported K)
+
+PoissonPolygons.Preliminaries.MainUnit
+
+def PoissonPolygons.Body.UnitRate : Prop :=
+∃ C V₀,
+  0 < C ∧
+    2 ≤ V₀ ∧
+      ∀ (K : PoissonPolygons.Body),
+        V₀ ≤ K.V →
+          ∀ (P : MeasureTheory.Measure K.States) [MeasureTheory.IsProbabilityMeasure P],
+            K.IsUnitPoisson P →
+              ∀ (F : K.States → ℝ),
+                F = K.vertices ∨ F = K.areaMissed →
+                  0 < ProbabilityTheory.variance F P ∧
+                    PoissonPolygons.normalDistance P (PoissonPolygons.standardized P F) ≤
+                      C / √(∫ (s : K.States), K.vertices s ∂P)
+
+PoissonPolygons.Preliminaries.CapIntegration
+
+def PoissonPolygons.Body.V : PoissonPolygons.Body → ℝ :=
+fun K => MeasureTheory.MeasureSpace.volume.real K.carrier
+
+PoissonPolygons.Preliminaries.AffineMeasure
+
+def PoissonPolygons.Body.angleMeasureSpace : MeasureTheory.MeasureSpace Real.Angle :=
+AddCircle.measureSpace (2 * Real.pi)
+
+PoissonPolygons.Preliminaries.Comparison
+
+def PoissonPolygons.Body.areaMissed : (K : PoissonPolygons.Body) → K.States → ℝ :=
+fun K s => K.missed (↑s).pts
+
+PoissonPolygons.Preliminaries.CapIntegration
+
+def PoissonPolygons.Body.cap : Real.Angle → (K : PoissonPolygons.Body) → ↑(Set.Icc 0 K.V) → Set PoissonPolygons.Plane :=
+fun θ K r => PoissonPolygons.Body.cut θ K (Exists.choose (PoissonPolygons.Body.cap._proof_1 θ K r))
+
+PoissonPolygons.Preliminaries.CapIntegration
+
+@[reducible] def PoissonPolygons.Body.carrier : PoissonPolygons.Body → Set PoissonPolygons.Plane :=
+fun self => self.1
+
+PoissonPolygons.Preliminaries.Counting
+
+def PoissonPolygons.Body.counting : (K : PoissonPolygons.Body) →
+  K.States → MeasureTheory.Measure PoissonPolygons.Plane :=
+fun K s => ∑ x ∈ (↑s).pts, MeasureTheory.Measure.dirac x
+
+PoissonPolygons.Preliminaries.CapIntegration
+
+def PoissonPolygons.Body.cut : Real.Angle → PoissonPolygons.Body → ℝ → Set PoissonPolygons.Plane :=
+fun θ K s => {x | s ≤ (PoissonPolygons.proj θ) x} ∩ K.carrier
+
+PoissonPolygons.Preliminaries.CapIntegration
+
+def PoissonPolygons.Body.depth : Real.Angle → PoissonPolygons.Body → PoissonPolygons.Plane → ℝ :=
+fun θ K x => PoissonPolygons.Body.tailArea θ K ((PoissonPolygons.proj θ) x)
+
+PoissonPolygons.Preliminaries.Restricted
+
+def PoissonPolygons.Body.insertAt : (K : PoissonPolygons.Body) → PoissonPolygons.Plane → K.States → K.States :=
+fun K x s =>
+  if hx : x ∈ K.carrier then ⟨PoissonPolygons.Config.addPoint x ↑s, PoissonPolygons.Body.insertAt._proof_1 K x s hx⟩
+  else s
+
+PoissonPolygons.Preliminaries.FullHull
+
+def PoissonPolygons.Body.missed : PoissonPolygons.Body → Finset PoissonPolygons.Plane → ℝ :=
+fun K s => MeasureTheory.MeasureSpace.volume.real (K.carrier \ (convexHull ℝ) ↑s)
+
+PoissonPolygons.Preliminaries.AffineMeasure
+
+def PoissonPolygons.Body.oneArea : (K : PoissonPolygons.Body) → 2 ≤ K.V → ↑(Set.Icc 0 K.V) :=
+fun K hV => ⟨1, PoissonPolygons.Body.oneArea._proof_2 K hV⟩
+
+PoissonPolygons.Preliminaries.CapIntegration
+
+def PoissonPolygons.Body.tailArea : Real.Angle → PoissonPolygons.Body → ℝ → ℝ :=
+fun θ K s => MeasureTheory.MeasureSpace.volume.real (PoissonPolygons.Body.cut θ K s)
+
+PoissonPolygons.Preliminaries.Comparison
+
+def PoissonPolygons.Body.vertices : (K : PoissonPolygons.Body) → K.States → ℝ :=
+fun K s => ↑(PoissonPolygons.vertexCount (↑s).pts)
+
+PoissonPolygons.Preliminaries.Weights
+
+def PoissonPolygons.Body.weight : PoissonPolygons.Body → ℝ → Real.Angle → PoissonPolygons.Plane → ℝ :=
+fun K ε α x => Real.exp (-ε * PoissonPolygons.Body.depth α K x)
+
+PoissonPolygons.Preliminaries.Configurations
+
+def PoissonPolygons.Config : Type :=
+Finset PoissonPolygons.Plane
+
+PoissonPolygons.Preliminaries.Insertion
+
+def PoissonPolygons.Config.addPoint : PoissonPolygons.Plane → PoissonPolygons.Config → PoissonPolygons.Config :=
+fun x s => Insert.insert x s.pts
+
+PoissonPolygons.Preliminaries.Configurations
+
+def PoissonPolygons.Config.count : Set PoissonPolygons.Plane → PoissonPolygons.Config → ℕ :=
+fun B s => (↑s.pts ∩ B).ncard
+
+PoissonPolygons.Preliminaries.FullHull
+
+def PoissonPolygons.Config.full : Set PoissonPolygons.Config :=
+{s | (interior ((convexHull ℝ) ↑s.pts)).Nonempty}
+
+PoissonPolygons.Preliminaries.Configurations
+
+def PoissonPolygons.Config.hull : ↑PoissonPolygons.Config.inhabitedSet → PoissonPolygons.Shape :=
+fun s =>
+  { carrier := (convexHull ℝ) ↑(↑s).pts, isCompact' := PoissonPolygons.Config.hull._proof_1 s,
+    nonempty' := PoissonPolygons.Config.hull._proof_2 s }
+
+PoissonPolygons.Preliminaries.Configurations
+
+def PoissonPolygons.Config.inhabitedSet : Set PoissonPolygons.Config :=
+{s | s.pts.Nonempty}
+
+PoissonPolygons.Preliminaries.Configurations
+
+def PoissonPolygons.Config.instMeasurableSpace : MeasurableSpace PoissonPolygons.Config :=
+MeasurableSpace.generateFrom {U | ∃ B, MeasurableSet B ∧ ∃ A, U = PoissonPolygons.Config.count B ⁻¹' A}
+
+PoissonPolygons.Preliminaries.FullHull
+
+def PoissonPolygons.Config.polygon : ↑PoissonPolygons.Config.full → PoissonPolygons.Polygon :=
+fun s =>
+  ⟨PoissonPolygons.Config.hull ⟨↑s, PoissonPolygons.Config.polygon._proof_1 s⟩,
+    PoissonPolygons.Config.polygon._proof_2 s⟩
+
+PoissonPolygons.Preliminaries.Configurations
+
+def PoissonPolygons.Config.pts : PoissonPolygons.Config → Finset PoissonPolygons.Plane :=
+fun s => s
+
+PoissonPolygons.Preliminaries.Insertion
+
+def PoissonPolygons.Config.supported : PoissonPolygons.Body → Set PoissonPolygons.Config :=
+fun K => {s | ↑s.pts ⊆ K.carrier}
+
+PoissonPolygons.Preliminaries.PoissonLaw
+
+def PoissonPolygons.IndependentCounts.{u_1, u_2} : {Ω : Type u_1} →
+  {X : Type u_2} →
+    [inst : MeasurableSpace Ω] →
+      [inst_1 : MeasurableSpace X] → MeasureTheory.Measure Ω → (Ω → MeasureTheory.Measure X) → Prop :=
+fun {Ω} {X} [MeasurableSpace Ω] [MeasurableSpace X] P N =>
+  ∀ (n : ℕ) (A : Fin n → Set X),
+    (∀ (i : Fin n), MeasurableSet (A i)) →
+      (Pairwise fun i j => Disjoint (A i) (A j)) → ProbabilityTheory.iIndepFun (fun i ω => (N ω) (A i)) P
+
+PoissonPolygons.Preliminaries.PoissonLaw
+
+def PoissonPolygons.IsCounting.{u_2} : {X : Type u_2} → [inst : MeasurableSpace X] → MeasureTheory.Measure X → Prop :=
+fun {X} [MeasurableSpace X] m => MeasureTheory.SigmaFinite m ∧ ∀ (A : Set X), MeasurableSet A → m A = ⊤ ∨ ∃ n, m A = ↑n
+
+PoissonPolygons.Preliminaries.PoissonLaw
+
+structure PoissonPolygons.IsPoisson.{u_1, u_2} {Ω : Type u_1} {X : Type u_2} [MeasurableSpace Ω] [MeasurableSpace X]
+  (P : MeasureTheory.Measure Ω) (N : Ω → MeasureTheory.Measure X) (ν : MeasureTheory.Measure X) : Prop
+number of parameters: 7
+fields:
+  PoissonPolygons.IsPoisson.measurable : Measurable N
+  PoissonPolygons.IsPoisson.counting : ∀ (ω : Ω), PoissonPolygons.IsCounting (N ω)
+  PoissonPolygons.IsPoisson.independent : PoissonPolygons.IndependentCounts P N
+  PoissonPolygons.IsPoisson.finite : ∀ (A : Set X),
+      MeasurableSet A → ν A ≠ ⊤ → ∀ (n : ℕ), P {ω | (N ω) A = ↑n} = (ProbabilityTheory.poissonPMF (ν A).toNNReal) n
+  PoissonPolygons.IsPoisson.infinite : ∀ (A : Set X), MeasurableSet A → ν A = ⊤ → ∀ᵐ (ω : Ω) ∂P, (N ω) A = ⊤
+constructor:
+  PoissonPolygons.IsPoisson.mk.{u_1, u_2} {Ω : Type u_1} {X : Type u_2} [MeasurableSpace Ω] [MeasurableSpace X]
+    {P : MeasureTheory.Measure Ω} {N : Ω → MeasureTheory.Measure X} {ν : MeasureTheory.Measure X}
+    (measurable : Measurable N) (counting : ∀ (ω : Ω), PoissonPolygons.IsCounting (N ω))
+    (independent : PoissonPolygons.IndependentCounts P N)
+    (finite :
+      ∀ (A : Set X),
+        MeasurableSet A → ν A ≠ ⊤ → ∀ (n : ℕ), P {ω | (N ω) A = ↑n} = (ProbabilityTheory.poissonPMF (ν A).toNNReal) n)
+    (infinite : ∀ (A : Set X), MeasurableSet A → ν A = ⊤ → ∀ᵐ (ω : Ω) ∂P, (N ω) A = ⊤) : PoissonPolygons.IsPoisson P N ν
+
+PoissonPolygons.Preliminaries.Pardon
+
+def PoissonPolygons.Pardon.A : Set PoissonPolygons.Plane → PoissonPolygons.Plane → ℝ → ℝ :=
+fun K p θ => PoissonPolygons.Pardon.areaAt K p ↑(θ + Real.pi / 2)
+
+PoissonPolygons.Preliminaries.Adjacent
+
+def PoissonPolygons.Pardon.Adjacent : (K : PoissonPolygons.Body) → 2 ≤ K.V → ℝ → ℝ → Prop :=
+fun K hv a b => a < b ∧ b < a + Real.pi ∧ PoissonPolygons.Pardon.Half K hv ↑a ↑b
+
+PoissonPolygons.Preliminaries.Depth
+
+def PoissonPolygons.Pardon.BoundedConvex : Set PoissonPolygons.Plane → Prop :=
+fun S => Bornology.IsBounded S ∧ Convex ℝ S
+
+PoissonPolygons.Preliminaries.Depth
+
+def PoissonPolygons.Pardon.C : Set PoissonPolygons.Plane →
+  Real.Angle → PoissonPolygons.Plane → Set PoissonPolygons.Plane :=
+fun S a p => PoissonPolygons.Pardon.H a p ∩ S
+
+PoissonPolygons.Preliminaries.Depth
+
+def PoissonPolygons.Pardon.Carries : PoissonPolygons.Pardon.Transform → Real.Angle → Real.Angle → Prop :=
+fun T a b =>
+  ∀ (x y : PoissonPolygons.Plane),
+    (PoissonPolygons.proj a) x ≤ (PoissonPolygons.proj a) y ↔
+      (PoissonPolygons.proj b) (T x) ≤ (PoissonPolygons.proj b) (T y)
+
+PoissonPolygons.Preliminaries.Depth
+
+def PoissonPolygons.Pardon.H : Real.Angle → PoissonPolygons.Plane → Set PoissonPolygons.Plane :=
+fun a p => {z | (PoissonPolygons.proj a) p ≤ (PoissonPolygons.proj a) z}
+
+PoissonPolygons.Preliminaries.Depth
+
+def PoissonPolygons.Pardon.Half : (K : PoissonPolygons.Body) → 2 ≤ K.V → Real.Angle → Real.Angle → Prop :=
+fun K hv a b =>
+  MeasureTheory.MeasureSpace.volume.real
+      (PoissonPolygons.Body.cap a K (PoissonPolygons.Pardon.one K hv) ∩
+        PoissonPolygons.Body.cap b K (PoissonPolygons.Pardon.one K hv)) =
+    1 / 2
+
+PardonAudit.Repair
+
+def PoissonPolygons.Pardon.Lemma73 : Prop :=
+∃ c B,
+  0 < c ∧
+    0 < B ∧
+      ∀ (S : Set PoissonPolygons.Plane),
+        Bornology.IsBounded S →
+          Convex ℝ S →
+            1 ≤ MeasureTheory.MeasureSpace.volume.real S →
+              ∀ (a b : ℝ),
+                a ≤ b →
+                  b ≤ a + Real.pi →
+                    MeasureTheory.MeasureSpace.volume.real
+                        (PoissonPolygons.Pardon.unitSet S a ∩ PoissonPolygons.Pardon.unitSet S b) ≤
+                      B *
+                        Real.exp
+                          (-c * (PoissonPolygons.Pardon.tangentMeasure S).real (PoissonPolygons.Pardon.arcSet a b))
+
+PoissonPolygons.Preliminaries.Rotation
+
+def PoissonPolygons.Pardon.Lemma74 : Prop :=
+∃ δ C,
+  0 < δ ∧
+    0 < C ∧
+      ∀ (K : Set PoissonPolygons.Plane),
+        Bornology.IsBounded K →
+          Convex ℝ K →
+            ∀ (θ ψ : ℝ),
+              θ ≤ ψ →
+                ψ ≤ θ + Real.pi →
+                  ∫ (p : PoissonPolygons.Plane) in K,
+                      Real.exp (-PoissonPolygons.Pardon.A K p θ) * Real.exp (-PoissonPolygons.Pardon.A K p ψ) ≤
+                    C *
+                      Real.exp (-δ * (PoissonPolygons.Pardon.tangentMeasure K).real (PoissonPolygons.Pardon.arcSet θ ψ))
+
+PoissonPolygons.Preliminaries.Comparison
+
+def PoissonPolygons.Pardon.PolygonProcess.{u_1} : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] →
+    Set PoissonPolygons.Plane → MeasureTheory.Measure Ω → (Ω → PoissonPolygons.Config) → Prop :=
+fun {Ω} [MeasurableSpace Ω] S P η =>
+  Measurable η ∧
+    (∀ᵐ (ω : Ω) ∂P, ↑(η ω).pts ⊆ S) ∧
+      PoissonPolygons.IsPoisson P (fun ω => ∑ x ∈ (η ω).pts, MeasureTheory.Measure.dirac x)
+        (MeasureTheory.MeasureSpace.volume.restrict S)
+
+PoissonPolygons.Preliminaries.Depth
+
+@[reducible] def PoissonPolygons.Pardon.Transform : Type :=
+PoissonPolygons.Plane ≃ᴬ[ℝ] PoissonPolygons.Plane
+
+PoissonPolygons.Preliminaries.Rotation
+
+def PoissonPolygons.Pardon.arcSet : ℝ → ℝ → Set Real.Angle :=
+fun a b => (fun t => ↑t) '' Set.Icc a b
+
+PoissonPolygons.Preliminaries.Pardon
+
+def PoissonPolygons.Pardon.areaAt : Set PoissonPolygons.Plane → PoissonPolygons.Plane → Real.Angle → ℝ :=
+fun K p α => MeasureTheory.MeasureSpace.volume.real ({z | (PoissonPolygons.proj α) p ≤ (PoissonPolygons.proj α) z} ∩ K)
+
+PoissonPolygons.Preliminaries.Pardon
+
+def PoissonPolygons.Pardon.chordLength : Set PoissonPolygons.Plane → ℝ → Real.Angle → ℝ :=
+fun K x α =>
+  if Real.exp (-MeasureTheory.MeasureSpace.volume.real K) < x then
+    Metric.diam {z | z ∈ K ∧ PoissonPolygons.Pardon.areaAt K z α = Real.log (1 / x)}
+  else 0
+
+PoissonPolygons.Preliminaries.Depth
+
+@[reducible] def PoissonPolygons.Pardon.depthAt : Set PoissonPolygons.Plane → Real.Angle → PoissonPolygons.Plane → ℝ :=
+fun S a p => PoissonPolygons.Pardon.areaAt S p a
+
+PoissonPolygons.Preliminaries.Depth
+
+@[reducible] def PoissonPolygons.Pardon.f : Set PoissonPolygons.Plane → Real.Angle → ℝ → ℝ :=
+fun S a x => PoissonPolygons.Pardon.chordLength S x a
+
+PoissonPolygons.Preliminaries.Depth
+
+@[reducible] def PoissonPolygons.Pardon.firstDir : Real.Angle :=
+PoissonPolygons.Pardon.outward 0
+
+PardonAudit.Samples
+
+def PoissonPolygons.Pardon.massTo : MeasureTheory.Measure Real.Angle → ℝ → ℝ → ℝ :=
+fun μ a b => μ.real (PoissonPolygons.Pardon.arcSet a b)
+
+PoissonPolygons.Preliminaries.Depth
+
+@[reducible] def PoissonPolygons.Pardon.one : (K : PoissonPolygons.Body) → 2 ≤ K.V → ↑(Set.Icc 0 K.V) :=
+fun K hv => K.oneArea hv
+
+PoissonPolygons.Preliminaries.Depth
+
+def PoissonPolygons.Pardon.outward : ℝ → Real.Angle :=
+fun t => ↑(t + Real.pi / 2)
+
+PoissonPolygons.Preliminaries.Comparison
+
+def PoissonPolygons.Pardon.polygonA : Set PoissonPolygons.Plane → PoissonPolygons.Config → ℝ :=
+fun S s => MeasureTheory.MeasureSpace.volume.real (S \ (convexHull ℝ) ↑s.pts)
+
+PoissonPolygons.Preliminaries.Comparison
+
+def PoissonPolygons.Pardon.polygonN : PoissonPolygons.Config → ℝ :=
+fun s => ↑(PoissonPolygons.vertexCount s.pts)
+
+PoissonPolygons.Preliminaries.Depth
+
+@[reducible] def PoissonPolygons.Pardon.secondDir : Real.Angle :=
+PoissonPolygons.Pardon.outward (Real.pi / 2)
+
+PoissonPolygons.Preliminaries.Rotation
+
+def PoissonPolygons.Pardon.tangentMeasure : Set PoissonPolygons.Plane → MeasureTheory.Measure Real.Angle :=
+fun K =>
+  MeasureTheory.MeasureSpace.volume.withDensity fun θ =>
+    ENNReal.ofReal (PoissonPolygons.Pardon.chordLength K (Real.exp (-1)) (θ + ↑(Real.pi / 2)) ^ 2)
+
+PardonAudit.Repair
+
+def PoissonPolygons.Pardon.unitSet : Set PoissonPolygons.Plane → ℝ → Set PoissonPolygons.Plane :=
+fun S a => {p | PoissonPolygons.Pardon.A S p a ≤ 1} ∩ S
+
+PoissonPolygons.Preliminaries.Depth
+
+def PoissonPolygons.Pardon.width : Set PoissonPolygons.Plane → Real.Angle → PoissonPolygons.Plane → ℝ :=
+fun S a p => Metric.diam {z | z ∈ S ∧ (PoissonPolygons.proj a) z = (PoissonPolygons.proj a) p}
+
+PoissonPolygons.Preliminaries.CapIntegration
+
+@[reducible] def PoissonPolygons.Plane : Type :=
+EuclideanSpace ℝ (Fin 2)
+
+PoissonPolygons.Preliminaries.Polygon
+
+def PoissonPolygons.Polygon : Type :=
+{ S // (interior ↑S).Nonempty ∧ ∃ s, (convexHull ℝ) ↑s = ↑S }
+
+PoissonPolygons.Preliminaries.Endpoint
+
+def PoissonPolygons.Polygon.arcs : ↑PoissonPolygons.Polygon.exterior → Prop :=
+fun p => ∃ a b, PoissonPolygons.VisibleArc (↑p).1.gen (↑p).2 a b
+
+PoissonPolygons.Preliminaries.Polygon
+
+def PoissonPolygons.Polygon.carrier : PoissonPolygons.Polygon → Set PoissonPolygons.Plane :=
+fun Q => ↑↑Q
+
+PoissonPolygons.Preliminaries.Endpoint
+
+def PoissonPolygons.Polygon.exterior : Set (PoissonPolygons.Polygon × PoissonPolygons.Plane) :=
+{p | p.2 ∉ p.1.carrier}
+
+PoissonPolygons.Preliminaries.Polygon
+
+def PoissonPolygons.Polygon.gen : PoissonPolygons.Polygon → Finset PoissonPolygons.Plane :=
+fun Q => (PoissonPolygons.Polygon.gen._proof_1 Q).choose
+
+PoissonPolygons.Preliminaries.Endpoint
+
+def PoissonPolygons.Polygon.initial : ↑PoissonPolygons.Polygon.exterior → Real.Angle :=
+fun p => ↑(Exists.choose (PoissonPolygons.Polygon.ex p))
+
+PoissonPolygons.Preliminaries.Polygon
+
+@[reducible] def PoissonPolygons.Shape : Type :=
+TopologicalSpace.NonemptyCompacts PoissonPolygons.Plane
+
+PoissonPolygons.Preliminaries.Sides
+
+def PoissonPolygons.SideNormal : Finset PoissonPolygons.Plane → Real.Angle → Prop :=
+fun s θ =>
+  ∃ x ∈ s,
+    ∃ y ∈ s,
+      x ≠ y ∧
+        (PoissonPolygons.proj θ) x = PoissonPolygons.support (↑s) θ ∧
+          (PoissonPolygons.proj θ) y = PoissonPolygons.support (↑s) θ
+
+PoissonPolygons.Preliminaries.TrauthweinYukich
+
+def PoissonPolygons.TY.D.{u_3, u_4} : {Y : Type u_3} →
+  {Ω : Type u_4} →
+    [inst : MeasurableSpace Y] → (Ω → MeasureTheory.Measure Y) → (MeasureTheory.Measure Y → ℝ) → Y → Ω → ℝ :=
+fun {Y} {Ω} [MeasurableSpace Y] N f x ω => f (N ω + MeasureTheory.Measure.dirac x) - f (N ω)
+
+PoissonPolygons.Preliminaries.TrauthweinYukich
+
+def PoissonPolygons.TY.D₂.{u_3, u_4} : {Y : Type u_3} →
+  {Ω : Type u_4} →
+    [inst : MeasurableSpace Y] → (Ω → MeasureTheory.Measure Y) → (MeasureTheory.Measure Y → ℝ) → Y → Y → Ω → ℝ :=
+fun {Y} {Ω} [MeasurableSpace Y] N f x y ω =>
+  f (N ω + MeasureTheory.Measure.dirac x + MeasureTheory.Measure.dirac y) - f (N ω + MeasureTheory.Measure.dirac x) -
+    (f (N ω + MeasureTheory.Measure.dirac y) - f (N ω))
+
+PoissonPolygons.Preliminaries.TrauthweinYukich
+
+def PoissonPolygons.TY.firstMoment.{u_1, u_2, u_3, u_4} : {X : Type u_1} →
+  {M : Type u_2} →
+    {Y : Type u_3} →
+      {Ω : Type u_4} →
+        [inst : MeasurableSpace X] →
+          [inst_1 : MeasurableSpace M] →
+            [inst_2 : MeasurableSpace Y] →
+              [inst_3 : MeasurableSpace Ω] →
+                MeasureTheory.Measure M →
+                  X × M ≃ᵐ Y →
+                    MeasureTheory.Measure Ω →
+                      (Ω → MeasureTheory.Measure Y) → (MeasureTheory.Measure Y → ℝ) → ℕ → X → ENNReal :=
+fun {X} {M} {Y} {Ω} [MeasurableSpace X] [MeasurableSpace M] [MeasurableSpace Y] [MeasurableSpace Ω] Q e P N f n x =>
+  ∫⁻ (m : M), ∫⁻ (ω : Ω), ENNReal.ofReal (|PoissonPolygons.TY.D N f (e (x, m)) ω| ^ n) ∂P ∂Q
+
+PoissonPolygons.Preliminaries.TrauthweinYukich
+
+def PoissonPolygons.TY.kNumerator.{u_1} : {X : Type u_1} →
+  [inst : MeasurableSpace X] → MeasureTheory.Measure X → (X → ENNReal) → (X → X → ENNReal) → ENNReal :=
+fun {X} [MeasurableSpace X] ν U W =>
+  PoissonPolygons.TY.γ₁ ν U W + PoissonPolygons.TY.γ₂ ν W / 2 + PoissonPolygons.TY.γ₄ ν U + PoissonPolygons.TY.γ₅ ν W +
+    PoissonPolygons.TY.γ₆ ν U W
+
+PoissonPolygons.Preliminaries.TrauthweinYukich
+
+def PoissonPolygons.TY.secondFourth.{u_1, u_2, u_3, u_4} : {X : Type u_1} →
+  {M : Type u_2} →
+    {Y : Type u_3} →
+      {Ω : Type u_4} →
+        [inst : MeasurableSpace X] →
+          [inst_1 : MeasurableSpace M] →
+            [inst_2 : MeasurableSpace Y] →
+              [inst_3 : MeasurableSpace Ω] →
+                MeasureTheory.Measure M →
+                  X × M ≃ᵐ Y →
+                    MeasureTheory.Measure Ω →
+                      (Ω → MeasureTheory.Measure Y) → (MeasureTheory.Measure Y → ℝ) → X → X → ENNReal :=
+fun {X} {M} {Y} {Ω} [MeasurableSpace X] [MeasurableSpace M] [MeasurableSpace Y] [MeasurableSpace Ω] Q e P N f x y =>
+  ∫⁻ (m : M),
+    ∫⁻ (m' : M), ∫⁻ (ω : Ω), ENNReal.ofReal (|PoissonPolygons.TY.D₂ N f (e (x, m)) (e (y, m')) ω| ^ 4) ∂P ∂Q ∂Q
+
+PoissonPolygons.Preliminaries.TrauthweinYukich
+
+def PoissonPolygons.TY.wasserstein.{u_4} : {Ω : Type u_4} →
+  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → ℝ) → ENNReal :=
+fun {Ω} [MeasurableSpace Ω] P F =>
+  ⨆ h, ENNReal.ofReal |∫ (ω : Ω), ↑h (F ω) ∂P - ∫ (z : ℝ), ↑h z ∂ProbabilityTheory.gaussianReal 0 1|
+
+PoissonPolygons.Preliminaries.TrauthweinYukich
+
+def PoissonPolygons.TY.γ₀.{u_4} : {Ω : Type u_4} →
+  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → ℝ) → ENNReal :=
+fun {Ω} [MeasurableSpace Ω] P F => ENNReal.ofReal |1 - ProbabilityTheory.variance F P|
+
+PoissonPolygons.Preliminaries.TrauthweinYukich
+
+def PoissonPolygons.TY.γ₁.{u_1} : {X : Type u_1} →
+  [inst : MeasurableSpace X] → MeasureTheory.Measure X → (X → ENNReal) → (X → X → ENNReal) → ENNReal :=
+fun {X} [MeasurableSpace X] ν U W => 2 * (∫⁻ (x : X), (∫⁻ (y : X), U y ^ (1 / 4) * W x y ^ (1 / 4) ∂ν) ^ 2 ∂ν) ^ (1 / 2)
+
+PoissonPolygons.Preliminaries.TrauthweinYukich
+
+def PoissonPolygons.TY.γ₂.{u_1} : {X : Type u_1} →
+  [inst : MeasurableSpace X] → MeasureTheory.Measure X → (X → X → ENNReal) → ENNReal :=
+fun {X} [MeasurableSpace X] ν W => 2 * (∫⁻ (x : X), (∫⁻ (y : X), W x y ^ (1 / 2) ∂ν) ^ 2 ∂ν) ^ (1 / 2)
+
+PoissonPolygons.Preliminaries.TrauthweinYukich
+
+def PoissonPolygons.TY.γ₃.{u_1} : {X : Type u_1} →
+  [inst : MeasurableSpace X] → MeasureTheory.Measure X → (X → ENNReal) → ENNReal :=
+fun {X} [MeasurableSpace X] ν T => 2 * ∫⁻ (y : X), T y ∂ν
+
+PoissonPolygons.Preliminaries.TrauthweinYukich
+
+def PoissonPolygons.TY.γ₄.{u_1} : {X : Type u_1} →
+  [inst : MeasurableSpace X] → MeasureTheory.Measure X → (X → ENNReal) → ENNReal :=
+fun {X} [MeasurableSpace X] ν U => (4 * ∫⁻ (y : X), U y ∂ν) ^ (1 / 2)
+
+PoissonPolygons.Preliminaries.TrauthweinYukich
+
+def PoissonPolygons.TY.γ₅.{u_1} : {X : Type u_1} →
+  [inst : MeasurableSpace X] → MeasureTheory.Measure X → (X → X → ENNReal) → ENNReal :=
+fun {X} [MeasurableSpace X] ν W => (8 * ∫⁻ (x : X), ∫⁻ (y : X), W x y ∂ν ∂ν) ^ (1 / 2)
+
+PoissonPolygons.Preliminaries.TrauthweinYukich
+
+def PoissonPolygons.TY.γ₆.{u_1} : {X : Type u_1} →
+  [inst : MeasurableSpace X] → MeasureTheory.Measure X → (X → ENNReal) → (X → X → ENNReal) → ENNReal :=
+fun {X} [MeasurableSpace X] ν U W => (32 * ∫⁻ (x : X), ∫⁻ (y : X), W x y ^ (1 / 2) * U x ^ (1 / 2) ∂ν ∂ν) ^ (1 / 2)
+
+PoissonPolygons.Preliminaries.VisibleBase
+
+def PoissonPolygons.Visible : Finset PoissonPolygons.Plane → PoissonPolygons.Plane → Real.Angle → Prop :=
+fun s z θ => ∀ p ∈ s, (PoissonPolygons.proj θ) p < (PoissonPolygons.proj θ) z
+
+PoissonPolygons.Preliminaries.VisibleBase
+
+structure PoissonPolygons.VisibleArc (s : Finset PoissonPolygons.Plane) (z : PoissonPolygons.Plane) (a b : ℝ) : Prop
+number of parameters: 4
+fields:
+  PoissonPolygons.VisibleArc.lt : a < b
+  PoissonPolygons.VisibleArc.short : b < a + Real.pi
+  PoissonPolygons.VisibleArc.arc : ∀ (θ : Real.Angle), PoissonPolygons.Visible s z θ ↔ ∃ t ∈ Set.Ioo a b, ↑t = θ
+constructor:
+  PoissonPolygons.VisibleArc.mk {s : Finset PoissonPolygons.Plane} {z : PoissonPolygons.Plane} {a b : ℝ} (lt : a < b)
+    (short : b < a + Real.pi) (arc : ∀ (θ : Real.Angle), PoissonPolygons.Visible s z θ ↔ ∃ t ∈ Set.Ioo a b, ↑t = θ) :
+    PoissonPolygons.VisibleArc s z a b
+
+PoissonPolygons.Preliminaries.FullHull
+
+def PoissonPolygons.asPolygon : (s : Finset PoissonPolygons.Plane) →
+  (interior ((convexHull ℝ) ↑s)).Nonempty → PoissonPolygons.Polygon :=
+fun s hf => PoissonPolygons.Config.polygon ⟨s, hf⟩
+
+PoissonPolygons.Preliminaries.NormalBound
+
+def PoissonPolygons.centered.{u_1} : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → ℝ) → Ω → ℝ :=
+fun {Ω} [MeasurableSpace Ω] P S ω => S ω - ∫ (u : Ω), S u ∂P
+
+PoissonPolygons.Preliminaries.Differences
+
+def PoissonPolygons.delta.{u_1, u_2} : {X : Type u_1} → {Ω : Type u_2} → (X → Ω → Ω) → (Ω → ℝ) → X → Ω → ℝ :=
+fun {X} {Ω} τ H x ω => H (τ x ω) - H ω
+
+PoissonPolygons.Preliminaries.Differences
+
+def PoissonPolygons.delta₂.{u_1, u_2} : {X : Type u_1} → {Ω : Type u_2} → (X → Ω → Ω) → (Ω → ℝ) → X → X → Ω → ℝ :=
+fun {X} {Ω} τ H x y => PoissonPolygons.delta τ (PoissonPolygons.delta τ H x) y
+
+PoissonPolygons.Preliminaries.CapIntegration
+
+def PoissonPolygons.normal : Real.Angle → PoissonPolygons.Plane :=
+fun θ => !₂[θ.cos, θ.sin]
+
+PoissonPolygons.Preliminaries.NormalBound
+
+def PoissonPolygons.normalDistance.{u_1} : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → ℝ) → ℝ :=
+fun {Ω} [MeasurableSpace Ω] P X => ⨆ t, |P.real {ω | X ω ≤ t} - (ProbabilityTheory.gaussianReal 0 1).real (Set.Iic t)|
+
+PoissonPolygons.Preliminaries.CapIntegration
+
+def PoissonPolygons.proj : Real.Angle → PoissonPolygons.Plane →L[ℝ] ℝ :=
+fun θ => (innerSL ℝ) (PoissonPolygons.normal θ)
+
+PoissonPolygons.Preliminaries.NormalBound
+
+def PoissonPolygons.standardized.{u_1} : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → ℝ) → Ω → ℝ :=
+fun {Ω} [MeasurableSpace Ω] P S ω => PoissonPolygons.centered P S ω / √(ProbabilityTheory.variance S P)
+
+PoissonPolygons.Preliminaries.Support
+
+def PoissonPolygons.support : Set PoissonPolygons.Plane → Real.Angle → ℝ :=
+fun S θ => SupSet.sSup (⇑(PoissonPolygons.proj θ) '' S)
+
+PoissonPolygons.Preliminaries.LocalCount
+
+def PoissonPolygons.vertexCount : Finset PoissonPolygons.Plane → ℕ :=
+fun s => (Set.extremePoints ℝ ((convexHull ℝ) ↑s)).ncard
+
+PoissonPolygons.Preliminaries.Depth
+
+def PoissonPolygons.Pardon.Lemma36 : Prop :=
+∀ (S : Set PoissonPolygons.Plane),
+  PoissonPolygons.Pardon.BoundedConvex S →
+    ∀ (a : Real.Angle) (x y : ℝ),
+      0 < y →
+        y ≤ x →
+          x < 1 → PoissonPolygons.Pardon.f S a y / √(-Real.log y) ≤ PoissonPolygons.Pardon.f S a x / √(-Real.log x)
+
+PoissonPolygons.Preliminaries.Depth
+
+def PoissonPolygons.Pardon.Lemma37 : Prop :=
+∀ (S : Set PoissonPolygons.Plane),
+  PoissonPolygons.Pardon.BoundedConvex S →
+    ∀ (a : Real.Angle) (x y : ℝ),
+      0 < x →
+        x ≤ y →
+          y ≤ 1 →
+            2 * Real.log (1 / x) ≤ MeasureTheory.MeasureSpace.volume.real S →
+              PoissonPolygons.Pardon.f S a y ≤ 2 * PoissonPolygons.Pardon.f S a x
+
+PoissonPolygons.Preliminaries.Depth
+
+def PoissonPolygons.Pardon.StandardPosition : Prop :=
+∀ (S U : Set PoissonPolygons.Plane),
+  PoissonPolygons.Pardon.BoundedConvex S →
+    PoissonPolygons.Pardon.BoundedConvex U →
+      2 ≤ MeasureTheory.MeasureSpace.volume.real S →
+        2 ≤ MeasureTheory.MeasureSpace.volume.real U →
+          ∀ (t u : ℝ),
+            t < u →
+              u < t + Real.pi →
+                ∀ (x y : PoissonPolygons.Plane),
+                  x ∈ S →
+                    y ∈ U →
+                      PoissonPolygons.Pardon.depthAt S (PoissonPolygons.Pardon.outward t) x = 1 →
+                        PoissonPolygons.Pardon.depthAt U (PoissonPolygons.Pardon.outward u) y = 1 →
+                          MeasureTheory.MeasureSpace.volume.real
+                                (PoissonPolygons.Pardon.C S (PoissonPolygons.Pardon.outward t) x ∩
+                                  PoissonPolygons.Pardon.C U (PoissonPolygons.Pardon.outward u) y) =
+                              1 / 2 →
+                            PoissonPolygons.Pardon.H (PoissonPolygons.Pardon.outward t) x ∩
+                                  PoissonPolygons.Pardon.C U (PoissonPolygons.Pardon.outward u) y =
+                                PoissonPolygons.Pardon.C S (PoissonPolygons.Pardon.outward t) x ∩
+                                  PoissonPolygons.Pardon.C U (PoissonPolygons.Pardon.outward u) y →
+                              PoissonPolygons.Pardon.C S (PoissonPolygons.Pardon.outward t) x ∩
+                                    PoissonPolygons.Pardon.H (PoissonPolygons.Pardon.outward u) y =
+                                  PoissonPolygons.Pardon.C S (PoissonPolygons.Pardon.outward t) x ∩
+                                    PoissonPolygons.Pardon.C U (PoissonPolygons.Pardon.outward u) y →
+                                ∃ T,
+                                  LinearMap.det ↑(↑T).linear = 1 ∧
+                                    PoissonPolygons.Pardon.Carries T (PoissonPolygons.Pardon.outward t)
+                                        PoissonPolygons.Pardon.firstDir ∧
+                                      PoissonPolygons.Pardon.Carries T (PoissonPolygons.Pardon.outward u)
+                                          PoissonPolygons.Pardon.secondDir ∧
+                                        PoissonPolygons.Pardon.width (⇑T '' S) PoissonPolygons.Pardon.firstDir (T x) =
+                                          PoissonPolygons.Pardon.width (⇑T '' U) PoissonPolygons.Pardon.secondDir (T y)
+
+PoissonPolygons.Preliminaries.Adjacent
+
+def PoissonPolygons.Pardon.Equation52 : Prop :=
+∃ Y₁ Y₂,
+  0 < Y₁ ∧
+    Y₁ < Y₂ ∧
+      ∀ (S : Set PoissonPolygons.Plane),
+        PoissonPolygons.Pardon.BoundedConvex S →
+          2 ≤ MeasureTheory.MeasureSpace.volume.real S →
+            ∀ (γ : ℕ → ℝ),
+              (∀ (i : ℕ),
+                  γ i < γ (i + 1) ∧
+                    γ (i + 1) < γ i + Real.pi ∧
+                      ∃ x ∈ S,
+                        ∃ y ∈ S,
+                          PoissonPolygons.Pardon.A S x (γ i) = 1 ∧
+                            PoissonPolygons.Pardon.A S y (γ (i + 1)) = 1 ∧
+                              MeasureTheory.MeasureSpace.volume.real
+                                  (PoissonPolygons.Pardon.C S (PoissonPolygons.Pardon.outward (γ i)) x ∩
+                                    PoissonPolygons.Pardon.C S (PoissonPolygons.Pardon.outward (γ (i + 1))) y) =
+                                1 / 2) →
+                ∀ (i : ℕ),
+                  Y₁ <
+                      (PoissonPolygons.Pardon.tangentMeasure S).real (PoissonPolygons.Pardon.arcSet (γ i) (γ (i + 1))) ∧
+                    (PoissonPolygons.Pardon.tangentMeasure S).real (PoissonPolygons.Pardon.arcSet (γ i) (γ (i + 1))) <
+                      Y₂
+
+PoissonPolygons.Preliminaries.ProjectionCone
+
+def PoissonPolygons.DepthComparison : ℝ → Prop :=
+fun H₀ =>
+  ∀ (K : PoissonPolygons.Body) (hv : 2 ≤ K.V) (a b : ℝ),
+    a < b →
+      b < a + Real.pi →
+        PoissonPolygons.Pardon.Half K hv ↑a ↑b →
+          ∀ p ∈ K.carrier,
+            PoissonPolygons.Body.depth (↑b) K p ≤ H₀ * (1 + PoissonPolygons.Body.depth (↑a) K p) ∧
+              PoissonPolygons.Body.depth (↑a) K p ≤ H₀ * (1 + PoissonPolygons.Body.depth (↑b) K p)
+
+PardonAudit.Sweep
+
+def PoissonPolygons.Pardon.Sweep.capOne : Set PoissonPolygons.Plane → ℝ → Set PoissonPolygons.Plane :=
+fun S t => {x | PoissonPolygons.Pardon.areaAt S x ↑t ≤ 1} ∩ S
+
+PardonAudit.CapScale
+
+def PoissonPolygons.CapDepth.root : ℕ → ℝ → ℝ :=
+fun d τ => (1 - τ) ^ (↑d)⁻¹
+
+PardonAudit.CapScale
+
+def PoissonPolygons.CapDepth.factor : ℕ → ℝ → ℝ :=
+fun d τ => (1 - PoissonPolygons.CapDepth.root d τ)⁻¹
+
+PardonAudit.CapComparison
+
+def PoissonPolygons.CapDepth.cap.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → Set E → (E →L[ℝ] ℝ) → ℝ → Set E :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] S u a => {x | a ≤ u x} ∩ S
+
+PardonAudit.CapComparison
+
+def PoissonPolygons.CapDepth.depth.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] → [inst_2 : MeasurableSpace E] → MeasureTheory.Measure E → Set E → (E →L[ℝ] ℝ) → E → ℝ :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] μ S u p =>
+  μ.real (PoissonPolygons.CapDepth.cap S u (u p))
+
+PardonAudit.SharpDisk
+
+def PoissonPolygons.Pardon.Sweep.radius : ℝ :=
+√(2 / Real.pi)
+
+PardonAudit.SharpDisk
+
+def PoissonPolygons.Pardon.Sweep.disk : PoissonPolygons.Body :=
+{ carrier := Metric.closedBall 0 PoissonPolygons.Pardon.Sweep.radius,
+  compact := PoissonPolygons.Pardon.Sweep.disk._proof_1, convex := PoissonPolygons.Pardon.Sweep.disk._proof_2,
+  full := PoissonPolygons.Pardon.Sweep.disk._proof_3 }
+
+PardonAudit.AreaScale
+
+def PoissonPolygons.Pardon.Sweep.AreaScale.mass : (K : PoissonPolygons.Body) → ↑(Set.Icc 0 K.V) → ℝ → ℝ → ℝ :=
+fun K r a b => ∫ (t : ℝ) in a..b, Metric.diam (K.chord (↑t) r) ^ 2
+
+PardonAudit.ExampleBody
+
+def PoissonPolygons.Pardon.Sweep.Example.apex : PoissonPolygons.Plane :=
+!₂[-6 / 5 * PoissonPolygons.Pardon.Sweep.radius, 0]
+
+PardonAudit.ExampleBody
+
+def PoissonPolygons.Pardon.Sweep.Example.body : PoissonPolygons.Body :=
+{
+  carrier :=
+    (convexHull ℝ) (Insert.insert PoissonPolygons.Pardon.Sweep.Example.apex PoissonPolygons.Pardon.Sweep.disk.carrier),
+  compact := PoissonPolygons.Pardon.Sweep.Example.body._proof_1,
+  convex := PoissonPolygons.Pardon.Sweep.Example.body._proof_2,
+  full := PoissonPolygons.Pardon.Sweep.Example.body._proof_3 }
+
+PardonAudit.ExampleOriginal
+
+def PoissonPolygons.Pardon.Sweep.Example.original : PoissonPolygons.Body :=
+PoissonPolygons.Body.scaled PoissonPolygons.Pardon.Sweep.Example.hscale PoissonPolygons.Pardon.Sweep.Example.body
+
+PardonAudit.ExampleOriginal
+
+def PoissonPolygons.Pardon.Sweep.Example.target : ↑(Set.Icc 0 PoissonPolygons.Pardon.Sweep.Example.original.V) :=
+⟨Real.pi / 2, PoissonPolygons.Pardon.Sweep.Example.target._proof_2⟩
+
+PoissonPolygons.Preliminaries.BinLaw
+
+def PoissonPolygons.Body.blank : (K : PoissonPolygons.Body) → K.States :=
+fun K => ⟨∅, PoissonPolygons.Body.blank._proof_1 K⟩
+
+PoissonPolygons.Preliminaries.BinLaw
+
+def PoissonPolygons.Body.draw : (K : PoissonPolygons.Body) →
+  MeasureTheory.Measure PoissonPolygons.Plane → MeasureTheory.Measure K.States → MeasureTheory.Measure K.States :=
+fun K μ P => MeasureTheory.Measure.map (Function.uncurry K.insertAt) (μ.prod P)
+
+PoissonPolygons.Preliminaries.BinLaw
+
+def PoissonPolygons.Body.repeatDraw : (K : PoissonPolygons.Body) →
+  MeasureTheory.Measure PoissonPolygons.Plane → ℕ → MeasureTheory.Measure K.States → MeasureTheory.Measure K.States :=
+fun K μ x x_1 =>
+  Nat.brecOn (motive := fun x => MeasureTheory.Measure K.States → MeasureTheory.Measure K.States) x
+    (fun x f x_2 =>
+      (match (motive :=
+          (x : ℕ) →
+            MeasureTheory.Measure K.States →
+              Nat.below (motive := fun x => MeasureTheory.Measure K.States → MeasureTheory.Measure K.States) x →
+                MeasureTheory.Measure K.States)
+          x, x_2 with
+        | 0, P => fun x => P
+        | n.succ, P => fun x => K.draw μ (x.1 P))
+        f)
+    x_1
+
+PoissonPolygons.Preliminaries.BinLaw
+
+def PoissonPolygons.Body.iidLaw : (K : PoissonPolygons.Body) →
+  MeasureTheory.Measure PoissonPolygons.Plane → ℕ → MeasureTheory.Measure K.States :=
+fun K μ n => K.repeatDraw μ n (MeasureTheory.Measure.dirac K.blank)
+
+PoissonPolygons.Preliminaries.BinLaw
+
+def PoissonPolygons.Body.binLaw : (K : PoissonPolygons.Body) → ℕ → MeasureTheory.Measure K.States :=
+fun K n => K.iidLaw (MeasureTheory.MeasureSpace.volume.restrict K.carrier) n
+
+PoissonPolygons.Preliminaries.BinLaw
+
+def PoissonPolygons.Body.poissonLaw : (K : PoissonPolygons.Body) → ℕ → MeasureTheory.Measure K.States :=
+fun K n => MeasureTheory.Measure.sum fun k => (ProbabilityTheory.poissonPMF ↑n) k • K.binLaw k
+
+PoissonPolygons.Preliminaries.BinSplit
+
+def PoissonPolygons.Body.binMass : ENNReal → ENNReal → ℕ → ℕ → ENNReal :=
+fun p q n k => ↑(n.choose k) * p ^ k * q ^ (n - k)
+
+PoissonPolygons.Preliminaries.BinThin
+
+def PoissonPolygons.Body.poiMix : (K : PoissonPolygons.Body) →
+  MeasureTheory.Measure PoissonPolygons.Plane → NNReal → MeasureTheory.Measure K.States :=
+fun K ν r => MeasureTheory.Measure.sum fun j => (ProbabilityTheory.poissonPMF r) j • K.iidLaw ν j
+
+PoissonPolygons.Preliminaries.RateDraw
+
+def PoissonPolygons.Body.uniformDraw : PoissonPolygons.Body → MeasureTheory.Measure PoissonPolygons.Plane :=
+fun K => (MeasureTheory.MeasureSpace.volume K.carrier)⁻¹ • MeasureTheory.MeasureSpace.volume.restrict K.carrier
+
+PoissonPolygons.Preliminaries.Sample
+
+def PoissonPolygons.Body.sample : (K : PoissonPolygons.Body) → (n : ℕ) → (Fin n → PoissonPolygons.Plane) → K.States :=
+fun K x x_1 =>
+  Nat.brecOn (motive := fun x => (Fin x → PoissonPolygons.Plane) → K.States) x
+    (fun x f x_2 =>
+      (match (motive :=
+          (x : ℕ) →
+            (Fin x → PoissonPolygons.Plane) →
+              Nat.below (motive := fun x => (Fin x → PoissonPolygons.Plane) → K.States) x → K.States)
+          x, x_2 with
+        | 0, x => fun x => K.blank
+        | n.succ, x => fun x_3 => K.insertAt (x 0) (x_3.1 fun i => x i.succ))
+        f)
+    x_1
+
+PoissonPolygons.Preliminaries.SampleLaw
+
+def PoissonPolygons.Body.cloud.{u_1} : (K : PoissonPolygons.Body) →
+  {Ω : Type u_1} → {n : ℕ} → (Fin n → Ω → PoissonPolygons.Plane) → Ω → K.States :=
+fun K {Ω} {n} X ω => K.sample n fun i => X i ω
+
+PoissonPolygons.Preliminaries.Scaling
+
+def PoissonPolygons.Body.dilate : {r : ℝ} → 0 < r → PoissonPolygons.Plane ≃L[ℝ] PoissonPolygons.Plane :=
+fun {r} hr =>
+  (LinearEquiv.smulOfUnit (Units.mk0 (√r) (PoissonPolygons.Body.dilate._proof_5 hr))).toContinuousLinearEquiv
+
+PoissonPolygons.Preliminaries.ExtremalShape
+
+def PoissonPolygons.Pardon.Curved : Set PoissonPolygons.Plane → Prop :=
+fun S =>
+  ∀ x ∈ frontier S,
+    ∃ f,
+      ContDiffAt ℝ 2 f x ∧
+        fderiv ℝ f x ≠ 0 ∧
+          (∀ᶠ (y : PoissonPolygons.Plane) in nhds x, y ∈ S ↔ f y ≤ f x) ∧
+            ∀ (v : PoissonPolygons.Plane), v ≠ 0 → (fderiv ℝ f x) v = 0 → 0 < ((fderiv ℝ (fderiv ℝ f) x) v) v
+
+PoissonPolygons.Preliminaries.ExtremalShape
+
+def PoissonPolygons.Pardon.Polygonal : Set PoissonPolygons.Plane → Prop :=
+fun S => ∃ D, ∀ (p : PoissonPolygons.Plane), p ∈ S ↔ ∀ d ∈ D, d.1 * p.ofLp 0 + d.2.1 * p.ofLp 1 ≤ d.2.2
+
+PoissonPolygons.Preliminaries.ExtremalBounds
+
+def PoissonPolygons.Body.vertexError : (K : PoissonPolygons.Body) → MeasureTheory.Measure K.States → ℝ :=
+fun K P => PoissonPolygons.normalDistance P (PoissonPolygons.standardized P K.vertices)
+
+PoissonPolygons.Preliminaries.ExtremalBounds
+
+def PoissonPolygons.Body.vertexRange : ((K : PoissonPolygons.Body) → MeasureTheory.Measure K.States) → Set ℝ :=
+fun P => (fun K => K.vertexError (P K)) '' {K | K.V = 1}
+
+PoissonPolygons.Preliminaries.ExtremalOrder
+
+def PoissonPolygons.Body.shapeScale : PoissonPolygons.Body → ℝ → ℝ → Prop :=
+fun K r q =>
+  PoissonPolygons.Pardon.Curved K.carrier ∧ q = r ^ (1 / 3) ∨
+    PoissonPolygons.Pardon.Polygonal K.carrier ∧ q = Real.log r
+
+PoissonPolygons.Preliminaries.ExtremalOrder
+
+def PoissonPolygons.Body.shapeEstimates : (K : PoissonPolygons.Body) →
+  MeasureTheory.Measure K.States → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun K P r q a A b B =>
+  ∫ (s : K.States), K.vertices s ∂P ∈ Set.Icc (a * q) (A * q) ∧
+    ∫ (s : K.States), K.areaMissed s ∂P ∈ Set.Icc (a * q / r) (A * q / r) ∧
+      K.vertexError P ∈ Set.Icc (b / √q) (B / √q) ∧
+        PoissonPolygons.normalDistance P (PoissonPolygons.standardized P K.areaMissed) ≤ B / √q
+
+PoissonPolygons.Preliminaries.GrowthIntroOrder
+
+def PoissonPolygons.Body.Growth.Comparable : {ι : Type} → [Preorder ι] → (ι → ℝ) → (ι → ℝ) → Prop :=
+fun {ι} [Preorder ι] f g =>
+  ∃ a b, 0 < a ∧ 0 < b ∧ ∀ᶠ (i : ι) in Filter.atTop, 0 < g i ∧ f i ∈ Set.Icc (a * g i) (b * g i)
+
+PoissonPolygons.Preliminaries.GrowthIntroOrder
+
+def PoissonPolygons.Body.Growth.Exponent : {ι : Type} → [Preorder ι] → (ι → ℝ) → (ι → ℝ) → ℝ → Prop :=
+fun {ι} [Preorder ι] f x α => Filter.Tendsto (fun i => Real.log (f i) / Real.log (x i)) Filter.atTop (nhds α)
+
+PoissonPolygons.Preliminaries.GrowthIntroProfile
+
+def PoissonPolygons.Body.Growth.profile : ℝ → ℝ → ℝ → ℝ :=
+fun β γ t => t ^ β * Real.log t ^ γ
+
+PoissonPolygons.Preliminaries.GrowthIntroRates
+
+def PoissonPolygons.Body.Growth.distance : (K : PoissonPolygons.Body) →
+  (K.States → ℝ) → MeasureTheory.Measure K.States → ℝ :=
+fun K F Q => PoissonPolygons.normalDistance Q (PoissonPolygons.standardized Q F)
+
+PoissonPolygons.Preliminaries.GrowthIntroRates
+
+def PoissonPolygons.Body.Growth.Rates : {ι : Type} →
+  [Preorder ι] → (K : PoissonPolygons.Body) → (ι → MeasureTheory.Measure K.States) → (ι → ℝ) → Prop :=
+fun {ι} [Preorder ι] K Q g =>
+  PoissonPolygons.Body.Growth.Comparable (fun i => PoissonPolygons.Body.Growth.distance K K.vertices (Q i)) g ∧
+    ∃ A, 0 < A ∧ ∀ᶠ (i : ι) in Filter.atTop, PoissonPolygons.Body.Growth.distance K K.areaMissed (Q i) ≤ A * g i
+
+PoissonPolygons.Preliminaries.GrowthIntroScale
+
+def PoissonPolygons.Body.Growth.mean : (K : PoissonPolygons.Body) → MeasureTheory.Measure K.States → ℝ :=
+fun K P => ∫ (s : K.States), K.vertices s ∂P
+
+PoissonPolygons.Preliminaries.GrowthIntroScale
+
+def PoissonPolygons.Body.Growth.bin : (K : PoissonPolygons.Body) → ℕ → MeasureTheory.Measure K.States :=
+fun K n => K.iidLaw K.uniformDraw n
+
+PoissonPolygons.Preliminaries.GrowthIntroScale
+
+def PoissonPolygons.Body.Growth.binMean : PoissonPolygons.Body → ℕ → ℝ :=
+fun K n => PoissonPolygons.Body.Growth.mean K (PoissonPolygons.Body.Growth.bin K n)
+
+PoissonPolygons.Preliminaries.GrowthIntroTransfer
+
+def PoissonPolygons.Body.Growth.Stable : ℝ → (ℝ → ℝ) → Prop :=
+fun v g =>
+  PoissonPolygons.Body.Growth.Comparable (fun r => g ↑⌊r * v⌋₊) g ∧
+    PoissonPolygons.Body.Growth.Comparable (fun r => g ↑⌈r * v⌉₊) g
+
+PoissonPolygons.Preliminaries.GrowthIntroDeficit
+
+def PoissonPolygons.Body.Growth.tube : (ℝ → ℝ) → ℝ → ℝ :=
+fun h t => -t ^ 2 * deriv (fun s => h (s ^ 3) / s ^ 3) t
+
+PoissonPolygons.Preliminaries.GrowthIntroStable
+
+def PoissonPolygons.Body.Growth.growth : (ℝ → ℝ) → ℝ → ℝ :=
+fun h x => x * h x⁻¹
+
+PoissonPolygons.Preliminaries.DepthProcess
+
+def PoissonPolygons.Body.depthProcess : (K : PoissonPolygons.Body) → Real.Angle → K.States → MeasureTheory.Measure ℝ :=
+fun K a s => MeasureTheory.Measure.map (PoissonPolygons.Body.depth a K) (K.counting s)
+
+PoissonPolygons.Preliminaries.DepthProcess
+
+def PoissonPolygons.Body.afterDepth : (K : PoissonPolygons.Body) → Real.Angle → ℝ → K.States → K.States :=
+fun K a r => K.keep (PoissonPolygons.Body.depth a K ⁻¹' Set.Ioi r)
+
+PoissonPolygons.Preliminaries.IndepAtoms
+
+def PoissonPolygons.Body.keep : (K : PoissonPolygons.Body) → Set PoissonPolygons.Plane → K.States → K.States :=
+fun K B s => ⟨{x ∈ (↑s).pts | x ∈ B}, PoissonPolygons.Body.keep._proof_1 K B s⟩
+
+PoissonPolygons.Preliminaries.Strip
+
+def PoissonPolygons.Body.Strip.R : {K : PoissonPolygons.Body} → Real.Angle → K.States → ℝ :=
+fun {K} a s => PoissonPolygons.Config.minDepth K a ↑s
+
+PoissonPolygons.Preliminaries.LocalCap
+
+def PoissonPolygons.Config.minDepth : PoissonPolygons.Body → Real.Angle → PoissonPolygons.Config → ℝ :=
+fun K a s => if hs : s.pts.Nonempty then s.pts.inf' hs (PoissonPolygons.Body.depth a K) else K.V
+
+PoissonPolygons.Preliminaries.Wet
+
+def PoissonPolygons.Body.wet : PoissonPolygons.Body → ℝ → Set PoissonPolygons.Plane :=
+fun K t => {x | x ∈ K.carrier ∧ ∃ a, PoissonPolygons.Body.depth a K x ≤ t}
+
+PoissonPolygons.Preliminaries.WetLaw
+
+def PoissonPolygons.Body.wetLevel : ℕ → ℝ :=
+fun n => 4096 * Real.pi * Real.log ↑n / ↑n
+
+PoissonPolygons.Preliminaries.BinHull
+
+def PoissonPolygons.Body.stateHull : (K : PoissonPolygons.Body) → K.States → Set PoissonPolygons.Plane :=
+fun K s => (convexHull ℝ) ↑(↑s).pts
+
+PoissonPolygons.Preliminaries.ConditionDry
+
+def PoissonPolygons.Body.missesDry : (K : PoissonPolygons.Body) → ℝ → Set K.States :=
+fun K t => {s | ¬K.carrier \ K.wet t ⊆ K.stateHull s}
+
+PoissonPolygons.Preliminaries.PairDistances
+
+def PoissonPolygons.Transfer.dW.{u_1} : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → ℝ) → (Ω → ℝ) → ENNReal :=
+fun {Ω} [MeasurableSpace Ω] P X Y => ⨆ h, ENNReal.ofReal |∫ (ω : Ω), ↑h (X ω) ∂P - ∫ (ω : Ω), ↑h (Y ω) ∂P|
+
+PoissonPolygons.Preliminaries.PairDistances
+
+def PoissonPolygons.Transfer.dK.{u_1} : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → ℝ) → (Ω → ℝ) → ℝ :=
+fun {Ω} [MeasurableSpace Ω] P X Y => ⨆ t, |P.real {ω | X ω ≤ t} - P.real {ω | Y ω ≤ t}|
+
+PoissonPolygons.Preliminaries.Normalized
+
+def PoissonPolygons.Pardon.normalized : TopologicalSpace.NonemptyCompacts PoissonPolygons.Plane → Prop :=
+fun S =>
+  ∃ K h,
+    2 ≤ K.V ∧
+      !₂[0, 0] ∈ K.carrier ∧
+        !₂[1, 0] ∈ K.carrier ∧
+          !₂[1 / 2, h] ∈ K.carrier ∧
+            PoissonPolygons.Body.depth PoissonPolygons.Pardon.firstDir K !₂[1 / 2, 0] = 1 ∧
+              PoissonPolygons.Pardon.width K.carrier PoissonPolygons.Pardon.firstDir !₂[1 / 2, 0] = 1 ∧
+                ↑S = PoissonPolygons.Body.cut PoissonPolygons.Pardon.firstDir K 0 ∧ ∀ p ∈ S, p.ofLp 1 ≤ h

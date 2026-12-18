@@ -1,0 +1,81 @@
+route	status	declarations
+Model	U	Body vertices areaMissed standardized normalDistance
+Law	U	IsPoisson IsUnitPoisson iidLaw cloud_law cloud_pts
+C1	U	proj cut tailArea depth level_exists_unique continuous_tail_joint continuous_level
+eq:cap-definition	U	cap cap_area
+C2	U	map_depth sublevel_eq_cap
+eq:cap-integration	U	equation2_2
+C3	U	support support_attained support_hull
+P1	U	insertAt_meas depth_process after_process first_depth post_first arrivalLaw
+S	U	scaled_volume scaled_poisson scaleState_vertices scaleState_area
+G1	C	affine_invariance total_invariance
+eq:affine-measure	U	ell mu L
+G2	P	single_map single_normalization single_compact
+eq:half-overlap	U	lemma2_1_verified
+G3	U	lemma2_1_verified equation52
+G4	U	depth136
+eq:depth-comparison	U	depth136
+lem:adjacent-caps	U	lemma2_1_verified
+G5	U	lemma73 lemma74 overlap_half
+eq:overlap	U	lemma2_2_verified
+lem:overlap	U	lemma2_2_verified
+G6	C	pardon_comparison
+eq:pardon-comparison	C	pardon_comparison
+D1	U	division_exists_verified angular_estimates_verified
+eq:intervals	U	Division I J
+eq:m-L	U	angular_estimates_verified
+D2	U	rho cyclic_mass_verified
+eq:cyclic-mass	U	cyclic_mass_verified
+eq:weights	U	weight q gram
+D3	U	localCount localCount_congr decompose
+D4	U	exists_visibleArc initial_spec initial_cont area_meas area_sum
+eq:local-area	U	sector piece area
+D5	U	localCount_congr area_congr initial_null
+R1	U	decompose local_meas lemma3_1
+R2	U	localArea_envelope localCount_envelope
+eq:local-envelope	U	good_envelope
+R3	U	pointwise_first pointwise_second
+eq:pointwise-differences	U	pointwise_first pointwise_second
+R4	U	arrivalLaw conditional_four
+eq:truncated-tail	U	truncated_tail
+R5	U	fourth_bound first_moment_bound second_moment_bound
+eq:strategy-differences	U	lemma3_1
+lem:differences	U	lemma3_1
+Q1	U	weight_integrals anchored_decay
+eq:G-row	U	lemma3_2_verified
+Q2	U	fourth_expansion weight_integrals
+eq:q-integrals	U	lemma3_2_verified
+lem:weight-integrals	U	lemma3_2_verified lemma3_2_max_verified
+H1	U	first_sum second_sum first_domain
+H2	C	normal_poisson kNumerator_eq
+eq:five-integrals	U	I₁ I₂ I₃ I₄ I₅
+eq:B-row	U	square_row mixed_row
+H3	U	B_symm five_estimates
+H4	U	five_uniform analytic_bound
+eq:specialized-normal	C	proposition3_3_verified
+prop:normal-approximation	C	proposition3_3_verified
+T1	C	unit_berry_esseen
+eq:main	C	uniform_berry_esseen
+thm:main	C	uniform_berry_esseen_realization
+I1	C	intro_moments shape_moments poisson_shape
+I2	L	-
+I3	C	intro_moments poisson_shape binomial_shape
+B1	C	poisson_moments binomial_rescale
+eq:depoisson-poisson-moments	C	poisson_moments
+B2	C	wet_caps wet_closed wet_frontier wet_bad_log low_count half_threshold poisson_dry wet_bound vertices_wet
+B3	C	wet_coupling wet_hulls wet_cdf
+eq:depoisson-coupling	C	hull_rate
+B4	C	moment2012_body convention_robust moment2012_scaled binomial_moments
+eq:depoisson-moments	C	moments comparable
+eq:depoisson-relative	C	relative
+B5	C	marginalK kolmogorov binomial_estimates
+cor:binomial	C	corollary1_2 binomial_realization binomial_sample
+W1	C	cubic_integral wass_estimate remark4_1_poisson
+W2	C	square cost standardized_pair marginalW wasserstein_cost binomial_sample
+rem:wasserstein	C	remark4_1_poisson binomial_sample
+eq:optimal-rate	C	poisson_optimal
+I4	C	integer_bound poisson_optimal binomial_optimal
+I5	C	poisson_extrema binomial_extrema poisson_shape binomial_shape
+I6	P	mecke missed_antitone intermediate
+I7	P	prescribed deficit_area_rates oscillating
+I8	L	-

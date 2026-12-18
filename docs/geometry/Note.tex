@@ -1,0 +1,274 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\newtheorem{lemma}{Lemma}
+\title{A cap inclusion and the integral estimate in\\Pardon's Lemma 7.4}
+\author{Christoph Th\"ale\\
+\small Ruhr University Bochum, Germany\\
+\small\href{https://orcid.org/0009-0003-4554-1847}{ORCID 0009-0003-4554-1847}}
+\date{\small\textcopyright\ 2026 Christoph Th\"ale \quad
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+A step following (7.7) in \cite{P} uses membership of a point in two
+unit caps to infer membership in two intermediate unit caps. A family
+of triangles shows that the inference can fail even at arbitrarily
+large area. We give a proof of (7.6) using half-unit caps and a packing
+estimate. An independent proof of the preceding unit-cap estimate is
+included. Both estimates and the counterexample have been checked
+in Lean~4.
+\end{abstract}
+
+\section{Conventions and statement}
+Write $|\cdot|$ for planar area. For a bounded convex set $K$ take the
+outward unit normal $u_t=(\cos t,\sin t)$ and put
+\[
+ C(p,t)=\{z\in K:u_t\cdot z\ge u_t\cdot p\},\qquad A(p,t)=|C(p,t)|.
+\]
+Write $C(r,t)$ for the parallel cap of area $r$, with the argument
+type distinguishing the two uses of $C$. Normal angles here equal
+the directed tangent angles of \cite{P} plus $\pi/2$. This translates
+both endpoints of every interval. Let $L(t)$ be the chord length of
+the unit cut, so $\mu_K(I)=\int_I L(t)^2\dd t$. We use real lifts.
+The assertion of \cite[Lemma 7.4, (7.6)]{P}, in this notation, is that
+there is an absolute $\delta>0$ such that for $\theta\le\psi\le\theta+\pi$,
+\[
+ \int_K e^{-A(p,\theta)} e^{-A(p,\psi)}\dd p
+ \ll e^{-\delta\mu_K([\theta,\psi])}.
+ \tag{7.6}
+\]
+The implied constant is absolute. Section 3 of \cite{P} allows bounded
+convex sets and uses large area where required. No lower bound on
+angular separation or on interval mass occurs in this lemma.
+
+We work first with $|K|>1$. Closure leaves all areas unchanged.
+Indeed homotheties of the closure about an interior point with ratios
+in $(0,1)$ lie in the interior, and their areas tend to the full area.
+An interior cut has the same chord length on passing to closure,
+since the relative interior of its chord lies in the interior of $K$.
+We may therefore take $K$ compact. For fixed $t$, cap area as a function
+of level decreases continuously from $|K|$ to zero on the projection
+interval, strictly since each intervening open strip meets the interior.
+Joint continuity follows by dominated convergence off the limiting
+line. Compactness and uniqueness then give continuity of the level
+of every fixed interior area. Chord lengths are continuous there:
+limits of endpoints belong to the limiting chord, and each pair of
+relative interior points can be approximated by points on the moving
+lines inside $K$. Thus the mass has a positive continuous density.
+In particular $p\in C(r,t)$ exactly when $A(p,t)\le r$ for $p\in K$.
+The area distribution of $A(\cdot,t)$ on $K$ is Lebesgue measure on
+$[0,|K|]$, by this sublevel identity.
+
+\section{A family of examples}
+On p.~16 of the IMS reprint, following (7.7), let $\theta_1,\psi_1$
+trisect the interval in $\mu_K$-mass. The step at issue infers
+$p\in C(1,\theta_1)\cap C(1,\psi_1)$ from $A(p,\theta_2)<1$ and
+$A(p,\psi_2)<1$ at some directions in the first and last closed thirds.
+The union identity (7.7) itself is valid, as shown in Section~3.
+It bounds the intermediate depth by the \emph{sum} of the two
+witness depths, which need not be less than one.
+
+Take $R\ge2$ and $K=\{(x,y):|x|\le y\le R\}$, of area $R^2$.
+Use normals proportional to $(t,1)$, traversing $t$ from $s$ to $-s$
+where $s=1/(4R^2)$. The line $y+tx=c$ meets the two sloping sides
+at abscissae $-c/(1-t)$ and $c/(1+t)$. For $0<c\le R(1-|t|)$
+the triangle below has area $c^2/(1-t^2)$ by the determinant formula.
+Thus the unit level is
+\[
+ c(t)=\sqrt{(R^2-1)(1-t^2)}.
+\]
+Indeed $c(t)<R(1-|t|)$ is equivalent to $(2R^2-1)|t|<1$.
+The chord length is $2c(t)\sqrt{1+t^2}/(1-t^2)$, and the absolute
+angular differential is $|dt|/(1+t^2)$. Hence the density in slope
+is $4(R^2-1)/(1-t^2)$. The mass is $8(R^2-1)\operatorname{arctanh}s$,
+and the two interior slopes are $q,-q$ with
+$q=\tanh((\operatorname{arctanh}s)/3)$. In particular $0<q<s$.
+
+Set $p=(0,(c(s)+c(q))/2)$. Its ordinate lies strictly between
+$c(s)$ and $c(q)$ and below $R(1-s)$, since $c(q)\le\sqrt{R^2-1}<R(1-s)$ by
+squaring. Thus for $p=(0,y_0)$ the depth throughout this interval
+is $R^2-y_0^2/(1-t^2)$. At both endpoints the area through
+$p$ is strictly less than one, whereas at both trisections it is
+strictly greater than one. Strictness also allows witnesses slightly
+inside the outer thirds. These are compact convex bodies of unbounded
+area. The intervals have mass at most four, since
+$\operatorname{arctanh}s=\int_0^s(1-t^2)^{-1}\dd t\le2s$.
+In particular the examples are compatible
+with (7.6). The calculation concerns only the stated inference.
+
+\section{The unit-cap intersection estimate}
+
+We give a direct proof of the estimate in \cite[Lemma 7.3]{P}.
+This avoids a separate question about the compactness argument for
+(7.5), namely how to control the ratio there if its denominator
+tends to zero. We leave that question open. Our argument uses a single compact
+intersection and never takes a limit over pairs of caps.
+
+\begin{lemma}
+There exist absolute constants $B,b>0$ such that for every bounded
+convex set $K$ with $|K|\ge1$ and $0\le v-u\le\pi$,
+\[
+ |C(1,u)\cap C(1,v)|\le B e^{-b\mu_K([u,v])}.
+\]
+\end{lemma}
+\begin{proof}
+At area one the unit cap is the whole set and the chord length
+is zero by the cutoff in \cite[Definition 3.5]{P}. Take $|K|>1$
+and pass to the closure as in Section~1. Write $E=C(1,u)\cap C(1,v)$
+and $\lambda=|E|$. We can assume $0<\lambda\le1$.
+
+\smallskip\noindent\emph{Normalization.}
+Choose $x,y,z\in E$ maximizing $d=\det(y-x,z-x)$. This is possible
+by compactness, and $d>0$ since $E$ has interior. Interchanging
+vertices shows that this triangle has maximum area $d/2$.
+Put $W=(y-x,z-x)$. For every $x+W(a,b)\in E$, replacing $y$ or $z$
+in the determinant gives $|a|,|b|\le1$. Hence $\lambda\le4d$.
+Use the affine map
+\[
+  x+W(a,b)\longmapsto \sqrt d\,(a-1/4,b-1/4).
+\]
+Its determinant is one. The triangle contains the coordinate square
+$[0,1/2]^2$, so the image contains the closed disk about zero of
+radius $r=\sqrt d/4$. Thus $\lambda\le64r^2$.
+
+Let $D$ be the linear part of this map and $e$ the unit tangent
+whose left normal is $u_t$. The transformed tangent has direction
+$De/\|De\|$. Half-planes correspond because determinants are
+preserved, and the transformed chords have length $\|De\|L(t)$.
+Differentiating a continuous lift of the tangent angle gives
+$\det(De,De')/\|De\|^2=1/\|De\|^2$. Such a lift on the open
+semicircle starting at $u$ can be written relative to the initial
+transformed tangent as $\pi/2-\arctan(X/Y)$, where $X,Y$ are the
+components of $De$ in that oriented frame. Here $Y>0$ by the
+determinant identity. The two ends of the full semicircle map to antipodes, so
+the lift preserves order and sends subintervals to intervals of
+length at most $\pi$. The Jacobian cancels the chord factor squared,
+preserving mass. We keep the original notation for the transformed
+body and normal angles.
+
+\smallskip\noindent\emph{Chord endpoints.}
+For a point $p$ and $u\le t\le v$, we have
+\[
+ C(p,t)\subset C(p,u)\cup C(p,v).
+\]
+For span less than $\pi$ the intermediate normal is a nonnegative
+linear combination of the endpoint normals. For span $\pi$ the two
+half-planes cover the plane. In particular $A(0,t)\le2$ since zero
+belongs to both endpoint unit caps. Write $u_t\cdot z=h$ for the
+unit line and $L=L(t)$. The cap at level $\min(0,h)$ has area at
+most two and contains zero and both chord endpoints. Taking the
+triangle on these three points gives $|h|L\le4$. For each endpoint
+$z$, choose a radius vector of length $r$ perpendicular to $z$ with
+nonnegative projection on $u_t$. This vector lies in the same cap.
+The triangle it forms with zero and $z$ has area $r\|z\|/2$,
+so $\|z\|\le4/r$ and $L\le8/r$.
+
+\smallskip\noindent\emph{Four directions.}
+Choose an endpoint $z$ with $\|z\|\ge L/2$. For any $\beta$,
+the sine subtraction formula gives
+\[
+ \|z\|\,|\sin(t-\beta)|\le |h|+|u_\beta\cdot z|.
+\]
+For each of $C(0,u),C(0,v)$ fix a vector $w$ of maximum norm
+in that cap. If $z$ belongs to one of these caps, choose $u_\beta$
+perpendicular to its $w$. The triangle $0,z,w$ has area at most
+one, whence $\|w\|\,|u_\beta\cdot z|\le2$ and
+$L|u_\beta\cdot z|\le4$. Otherwise both endpoint projections
+are negative. Write $z=h u_t+k(-\sin t,\cos t)$. Choose
+$\beta=v$ if $k\ge0$ and $\beta=u$ otherwise. Then
+$u_\beta\cdot z=h\cos(\beta-t)+k\sin(\beta-t)\ge-|h|$.
+Again $L|u_\beta\cdot z|\le4$. Thus among four fixed directions
+modulo $\pi$ there is always one with
+$L^2|\sin(t-\beta)|\le16$.
+
+\smallskip\noindent\emph{Summation.}
+Take $C=16384$, allowing the relaxed bound $L\le16/r$.
+Then $\lambda L^2\le C$. For one fixed direction, the set
+$|\sin(t-\beta)|\le\delta$ on the interval has length at most
+$2\pi\delta$. Indeed the nearest representatives modulo $\pi$
+can be chosen from two successive ones, and the distance to the
+nearest is at most $\pi\delta/2$ by concavity of sine on $[0,\pi/2]$.
+For $j\ge0$ the difference
+$\min(L^2,4^{j+1})-\min(L^2,4^j)$ vanishes outside the union
+of the four such sets with $\delta=C/4^j$. Its integral is at
+most $4^{j+1}8\pi C/4^j=32\pi C$. Starting with the truncation
+at one and summing $\lceil\log(C/\lambda)/\log 4\rceil$ differences gives
+\[
+ \mu_K([u,v])\le\pi+32\pi C\left(1+\frac{\log(C/\lambda)}{\log 4}\right).
+\]
+Rearrangement gives the claim with $b=\log 4/(32\pi C)$ and
+$B=4C e^{b\pi}$.
+\end{proof}
+
+\section{Proof of (7.6)}
+Let $M=\mu_K([\theta,\psi])$. The case $M=0$ follows by integrating
+one exponential, with integral at most one by the area distribution.
+Otherwise use the mass trisections above, which exist by continuity
+and positivity of the density. In either outer third choose
+$n=1+\lfloor M/3\rfloor$ directions with cumulative masses
+$0,1,\ldots,n-1$ from its start. Write $D_i$ for their half-unit caps.
+For $F=\sum_i\mathbf1_{D_i}$, the preceding lemma and nesting give
+\[
+ \int F=n/2,\qquad
+ \int F^2\le B\sum_{i,j}e^{-b|i-j|}
+ \le nD,\qquad D=B(1+2/(e^b-1)).
+\]
+Cauchy--Schwarz on the union gives $|\bigcup_i D_i|\ge n/(4D)$.
+This avoids any formula for area swept by a family of caps.
+
+Fix $p\in K$, and put $S=A(p,\theta)+A(p,\psi)$.
+If all sampled depths in either third are at least $1/2$, the
+corresponding half-unit caps are contained in the through-$p$ caps
+there. As above these lie in the union of the endpoint through-$p$
+caps, so $S\ge M/(12D)$. Otherwise choose a sample of depth below
+$1/2$ in each outer third. Both trisection through-$p$ caps lie in
+the union of these two through-$p$ caps, of area less than one.
+Hence $p$ belongs to both trisection unit caps.
+
+On this intersection bound the integrand by one and apply the lemma.
+Elsewhere $e^{-S}\le e^{-M/(24D)}e^{-A(p,\theta)/2}$.
+By the area distribution,
+$\int_K e^{-A(p,\theta)/2}\dd p\le\int_0^\infty e^{-s/2}\dd s=2$.
+Thus the integral in (7.6) is bounded by
+$B e^{-bM/3}+2e^{-M/(24D)}$. We may take
+$\delta=\min\{b/3,1/(24D)\}$ with implied constant $B+2$.
+
+For $|K|\le1$ the integrand is at most one and the integral is at most one. Definition 3.5 of
+\cite{P} assigns zero length at and below the cutoff $e^{-|K|}$,
+so the mass at $e^{-1}$ vanishes. No smoothness or strict convexity
+is used.
+
+\section{Scope of the formal verification}
+In the accompanying Lean~4 development the namespace
+\texttt{PoissonPolygons.Pardon} contains all three conclusions.
+The theorem \texttt{TriangleAudit.counterexample} constructs a
+triangle above any prescribed area threshold, with positive arc
+mass at most four and strict depth inequalities at the endpoints
+and trisections. The trisections are specified by their masses,
+so the closed formula for $q$ is unnecessary.
+
+In \texttt{Intersection.lean}, \texttt{lemma73} proves the unit-cap
+bound and \texttt{lemma74} proves (7.6). Neither takes any literature
+hypothesis. For nonclosed sets the formal proof only needs that
+passing to the closure preserves depths and can increase chord
+diameters. The resulting upper bound for the original mass suffices.
+The formal packing argument uses the larger row bound
+$B(2/(1-e^{-b/3})-1)$ in place of $D$.
+The files use Lean and Mathlib 4.28.0. The transitive axiom check
+uses only propositional extensionality, classical choice and the
+quotient axiom. These checks concern the estimates and the explicit
+example. They do not address the separate question about (7.5).
+
+\begin{thebibliography}{1}
+\bibitem{P} J. Pardon, Central limit theorems for random polygons in
+an arbitrary convex set, \emph{Ann. Probab.} \textbf{39} (2011),
+no.~3, 881--903. \href{https://doi.org/10.1214/10-AOP568}{doi:10.1214/10-AOP568}.
+IMS reprint \href{https://arxiv.org/abs/1003.4209v3}{arXiv:1003.4209v3},
+Sections 3, 4 and 7, especially pp.~14--16.
+\end{thebibliography}
+\end{document}

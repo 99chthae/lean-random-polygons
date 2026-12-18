@@ -1,0 +1,12 @@
+Uniform Berry–Esseen bounds for random polygons
+A formalization in Lean 4
+lean-random-polygons 1.0.0
+
+Copyright 2026 Christoph Thäle
+Ruhr University Bochum, Germany
+https://orcid.org/0009-0003-4554-1847
+
+The Lean formalization uses Lean 4 and Mathlib. Their sources and the
+sources of other dependencies are obtained separately. See lean-toolchain
+and lake-manifest.json for the pinned versions and docs/EXTERNAL.md for
+mathematical references and the scope of external hypotheses.

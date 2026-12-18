@@ -1,0 +1,893 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\area}[1]{\lvert #1\rvert}
+\newcommand{\capd}[2]{C_{#1}(#2)}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Cap rotation, equality and moment bounds\\for Poisson random polygons}
+\author{Christoph Th\"ale\\
+\small Ruhr University Bochum, Germany\\
+\small\href{https://orcid.org/0009-0003-4554-1847}{ORCID 0009-0003-4554-1847}}
+\date{\small\textcopyright\ 2026 Christoph Th\"ale \quad
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two equal-volume caps with positive relative overlap control each
+other's directional depths. We give an explicit comparison in dimension
+$d$ using three homotheties. In the plane the symmetric difference
+of two unit caps costs at most one quarter of the integral of the squared
+chord length. Disks and more generally centrally symmetric bodies of
+area two attain equality on every arc of length at most $\pi$.
+We characterize equality by concurrence of the cutting lines and give a logarithmic
+upper bound in terms of overlap. We examine an inference in
+the proof of Pardon's Lemma 7.4 and prove the stated integral estimate
+by packing caps of area one half. For Poisson polygons we derive
+two-sided mean bounds and lower variance bounds from cap packing,
+a three-point insertion and orthogonal tests.
+\end{abstract}
+
+\section{Depth comparison in finite dimension}
+For a bounded convex set $K\subset\R^d$ of positive volume, a unit
+vector $u$ and $p\in K$, define
+\[
+ C_u(p)=\{x\in K:u\cdot x\ge u\cdot p\},\qquad A_u(p)=|C_u(p)|.
+\]
+A cap with normal $u$ is the intersection with $K$ of a half-space
+$u\cdot x\ge a$. The comparison below uses homotheties.
+\begin{theorem}
+Let $d\ge1$, $0<s<|K|$ and $0<\tau\le1$. Suppose caps $U,W$ of
+normals $u,w$ both have volume $s$ and $|U\cap W|\ge\tau s$. Put
+\[
+ q=(1-\tau)^{1/d},\qquad B=(1-q)^{-1}.
+\]
+For every $p\in K$,
+\[
+ A_w(p)\le B^{2d}\max\{s,A_u(p)\},\qquad
+ A_u(p)\le B^{2d}\max\{s,A_w(p)\}.
+\]
+\end{theorem}
+\begin{proof}
+Closure changes none of the volumes. Indeed, contracting the closure
+towards an interior point by any ratio strictly between zero and one
+puts it inside the interior, and the contracted volumes approach
+$|\overline K|$. Thus the boundary is null, including after any cuts.
+Work on the closure. For $h=\max_{x\in\overline K}u\cdot x$ and cutting
+level $a$ of $U$, one has $h>a$, since a hyperplane has zero volume.
+Set $f(x)=(h-u\cdot x)/(h-a)$ and define $g$ likewise for $W$.
+Both functions are nonnegative and attain zero. On the closed body
+$U=\{f\le1\}$ and $W=\{g\le1\}$, with the same convention for
+sublevels below.
+
+If $x\in U$ and $t=g(x)>B$, choose $q<r<1-1/t$. By convexity
+$(1-r)x+rU\subset U$, while $g\ge(1-r)t>1$ throughout this copy.
+Its volume $r^ds$ exceeds $(1-\tau)s$, contradicting the bound on
+$|U\setminus W|$. Thus $g\le B$ on $U$. The strict choice of $r$
+also works for $\tau=1$.
+
+Write $F=\max(1,f)$ and $G=\max(1,g)$. Choose $z$ with $f(z)=0$.
+For any $x\in\overline K$ the point $y=z+(x-z)/F(x)$ lies in $U$, and
+$g(x)/F(x)\le g(y)\le B$. Since $B\ge1$, this gives $G\le BF$,
+and symmetry gives $F\le BG$. For $x\in C_w(p)$ it follows that
+\[
+ f(x)\le F(x)\le BG(x)\le BG(p)\le B^2F(p).
+\]
+Contract this cap about $z$ by $B^{-2}$. Its image lies in
+$\{f\le F(p)\}$, the larger of the nested caps $U,C_u(p)$.
+Comparing volumes gives the first assertion. Interchange the normals
+for the second.
+\end{proof}
+Only nonzero linear functionals and translation-invariant volume are
+needed. The dimension enters through volume scaling. In dimension two,
+for $s=1$ and $\tau=1/2$, the coefficient is
+\[
+ (2+\sqrt 2)^4=68+48\sqrt 2<136
+\]
+since $\sqrt2<17/12$. Thus $136(1+A_u(p))$ suffices for the
+application to adjacent caps. We make no optimality claim for this
+coefficient.
+
+\section{Planar conventions}
+Let $K\subset\R^2$ be bounded and convex, of area $V>0$. Put
+$n_t=(\cos t,\sin t)$. For a unit normal $n$ write
+\[
+ C_n(p)=\{z\in K:n\cdot z\ge n\cdot p\},\qquad A_n(p)=|C_n(p)|.
+\]
+For $V>1$ let $h_t$ be the level for which
+$U_t=\{z\in K:n_t\cdot z\ge h_t\}$ has area one. Write $\ell(t)$
+for the diameter of the section at that level. We use real lifts and set
+$M(a,b)=\int_a^b\ell(t)^2\dd t$ for $a\le b$.
+Our normal angles equal the directed tangent angles of \cite{P}
+plus $\pi/2$. For $V=1$ we take $U_t=K$ and $\ell(t)=0$, as in the
+cutoff convention of \cite[Definition 3.5]{P}.
+
+Passing to the closure preserves areas and depths. Indeed homothetic
+copies of the closure about an interior point with ratios increasing
+to one lie in the interior and exhaust the area. A cutting line at an
+interior level meets the interior. Segments from such a meeting point
+to the ends of the closed section show that closure preserves its
+diameter. For a supporting line the diameter can increase on closure.
+
+The area above a level depends continuously on the angle and level by
+dominated convergence off the limiting line. It is strictly decreasing
+on the projection interval of the closure, since every intervening open
+strip meets the interior. This proves existence and uniqueness for
+interior areas. Compactness of the level range and uniqueness imply
+continuity of $h_t$. The chord diameter is upper semicontinuous by
+compactness of pairs of endpoints. It is lower semicontinuous because
+two interior points on the section can be projected onto nearby cutting
+lines and remain interior. In particular no smoothness assumption is
+needed.
+
+\section{The cost of rotating a cap}
+\begin{theorem}
+For $V\ge1$ and $a\le b$,
+\[
+ |U_a\mathbin{\triangle}U_b|\le\tfrac14 M(a,b).
+\]
+Consequently $M(a,b)\ge4$ if $|U_a\cap U_b|=1/2$.
+\end{theorem}
+\begin{proof}
+The assertion at $V=1$ is immediate. Otherwise work with the closure.
+Write $D(a,b)=|U_a\setminus U_b|=1-|U_a\cap U_b|$.
+The two exchanged pieces have equal area, so the symmetric difference
+has area $2D(a,b)$. The function $D$ satisfies the triangle inequality
+by inclusion and is continuous in the second variable by dominated
+convergence.
+
+Fix $t$ and $c>\ell(t)$. For all sufficiently small $s>0$ the distance
+between any $x\in U_t\setminus U_{t+s}$ and
+$y\in U_{t+s}\setminus U_t$ is less than $c$. Otherwise a sequence
+of violating pairs has a convergent subsequence whose two limits lie on
+the limiting chord by continuity of the signed distances
+$g_t(z)=n_t\cdot z-h_t$. Their distance would be at least $c$.
+
+Take $s<\pi$ as well. In the first piece the two coordinates
+$(g_t,-g_{t+s})$ are nonnegative. In the second piece use
+$(g_{t+s},-g_t)$. The sum of the four coordinates at $x,y$ is
+\[
+ (n_t-n_{t+s})\cdot(x-y)\le 2\sin(s/2)\norm{x-y}<sc.
+\]
+Thus on at least one whole piece the sum of its two coordinates is
+strictly below $sc/2$. This includes the case of an empty piece.
+The absolute Jacobian of each coordinate map is $\sin s$. The triangle
+in the positive quadrant gives
+\[
+ D(t,t+s)\le\frac{s^2c^2}{8\sin s}.
+\]
+This estimate uses only the equality of the two exchanged areas and
+does not require a differentiable motion of the chord midpoint.
+
+Given $\varepsilon>0$, choose $0<d<\ell(t)<c$ with
+$c^2<d^2+\varepsilon$. For all sufficiently small $s>0$,
+$\ell>d$ on $[t,t+s]$ and $c^2<(d^2+\varepsilon)\sin(s)/s$.
+It follows that
+\[
+ 8D(t,t+s)\le M(t,t+s)+\varepsilon s.
+\]
+The set of $t\in[a,b]$ satisfying
+$8D(a,t)\le M(a,t)+\varepsilon(t-a)$ is closed and contains $a$.
+At every member below $b$ the triangle inequality extends membership
+to a right neighborhood. Its maximum must therefore be $b$. Letting
+$\varepsilon$ decrease to zero proves the result.
+\end{proof}
+
+
+\subsection*{Sharpness}
+Let $K$ be the closed disk of radius $R=\sqrt{2/\pi}$.
+All unit cuts are diameters. For $\delta=b-a\in[0,\pi]$ the intersection
+of the half-disks has angle $\pi-\delta$, hence area
+$(\pi-\delta)R^2/2$. Consequently
+\[
+ |U_a\mathbin{\triangle}U_b|=R^2\delta,\qquad
+ M(a,b)=4R^2\delta.
+\]
+At $\delta=\pi/2$ the overlap is $1/2$ and $M=4$.
+This single example forces any universal upper coefficient to be
+at least $1/4$ and any universal lower bound at half overlap to be
+at most four.
+
+\subsection*{Further equality cases}
+Suppose $K=-K$ and $V=2$. Inversion through the origin exchanges
+the sides of each central cut, so all unit cuts pass through zero.
+Let $\rho(\phi)$ be the radial extent of $K$ in direction $n_\phi$.
+By symmetry $\ell(t)=2\rho(t-\pi/2)$. Up to boundary rays the part
+lost by the first cap for $0\le b-a\le\pi$ runs from $a-\pi/2$
+to $b-\pi/2$. Polar integration gives
+\[
+ D(a,b)=\tfrac12\int_{a-\pi/2}^{b-\pi/2}\rho(\phi)^2\dd\phi
+       =M(a,b)/8.
+\]
+Thus equality extends to ellipses and centrally symmetric polygons
+of area two. Every adjacent half-overlap pair in this family has
+mass four.
+
+\subsection*{Characterization of equality}
+Return to a compact convex body of area $V$ and prescribe any
+$0<s<V$. In this subsection $U_t,H_t,\ell(t)$ denote the cap,
+cutting line and length at area $s$. Again put $D(u,v)=|U_u\setminus U_v|$
+and $M(u,v)=\int_u^v\ell(t)^2\dd t$. Dilating by $1/\sqrt{s}$ divides
+both quantities by $s$ and preserves concurrence and chord midpoints.
+Thus $8D\le M$. We give the following local criterion, using a triangle argument for
+the converse.
+\begin{theorem}
+For $0<b-a\le\pi$, equality $8D(a,b)=M(a,b)$ holds if and only if
+all $H_t$, $a\le t\le b$, contain a common point $p$. This point
+belongs to the interior and bisects every chord in the family.
+For $b-a>\pi$ the inequality is strict.
+\end{theorem}
+\begin{proof}
+For sufficiently close $u<v$ the cuts cross in the interior.
+Indeed take $v-u<\pi$ and $D(u,v)<\min(s,V-s)$, possible uniformly
+on a compact interval by the integral bound. The common cap has area
+$s-D$ and the common exterior within $K$ has area $V-s-D$.
+Both exchanged pieces have positive area. Otherwise the two caps
+agree almost everywhere, whereas a relative interior point of one
+chord off the other line has a neighborhood in which just one cut
+changes side. Removing the null boundary and lines gives an interior
+point in every open sector. On each side of the second line, join two
+such points across the first line. Joining the resulting two points
+on the first line gives the crossing in the interior.
+
+Suppose equality holds. Additivity of $M$ and the triangle inequality
+force equality on every subinterval, and
+$D(u,t)+D(t,v)=D(u,v)$ whenever $a\le u\le t\le v\le b$.
+The disjoint union of the two one-sided losses contains the direct
+loss. The excess consists of the two patterns with equal endpoint
+indicators and a different middle indicator. Thus it is null.
+At an interior crossing of the endpoint lines a middle cut missing
+the crossing would have constant sign on a neighborhood. One of the
+two equal-sign sectors there would give positive excess. It follows
+that every sufficiently short interval has a common point. Cover the
+arc by a finite chain of these intervals overlapping in positive
+length. Two distinct nonparallel cuts in each overlap identify the
+successive common points.
+
+Conversely, suppose the cuts concur. The short-interval argument
+places $p$ in the interior. Fix $t$ and a point of its chord at
+distance $r$ from $p$. For $0<q<1$, shorten this radius to $qr$.
+Its endpoint is interior, so the radii of the same length obtained by
+small rotations on either side remain in $K$. For nearby $u<v$ in the
+arc, the two rotated radii enclose a triangle of area
+$(qr)^2\sin(v-u)/2$ in one exchanged sector, up to its boundary.
+The two losses are equal, hence
+\[
+ 4(qr)^2\sin(v-u)\le 8D(u,v)\le M(u,v).
+\]
+Divide by $v-u$, let the interval shrink to $t$ and take $q\uparrow1$.
+One-sided limits work at the endpoints. Thus $2r\le\ell(t)$ for
+every chord point. The endpoint distances sum to $\ell(t)$ and are
+therefore equal.
+
+On a concurrent arc of length at most $\pi$ the loss is additive.
+Indeed, away from the endpoint lines, equal endpoint signs imply
+the same intermediate sign by positive linear combination of the
+normals. At span $\pi$ the endpoint signs are opposite almost
+everywhere. Taking $r=\ell(t)/2$ in the triangle bound now shows that
+the continuous function $8D(a,t)$ has derivative $\ell(t)^2$ in the
+interior. Integration gives equality. Equivalently one can sum the
+local lower bounds with an arbitrarily small error per unit angle,
+as in the continuous induction for the upper estimate.
+
+At span $\pi$ the concurrent endpoint lines coincide and the caps
+are complementary up to their common chord. Thus $V=2s$ and
+$M=8D=4V$. A longer equality interval would have equality on its
+first semicircle and strictly positive mass on the remainder, contrary
+to $2D\le V$.
+\end{proof}
+
+Every line through $p$ occurs on a concurrent semicircle, since for each $x$ the
+projection of $x-p$ changes sign between opposite normals. The chord
+midpoints therefore give $2p-K=K$. Conversely central reflection
+interchanges the two sides of each central cut, so all bisecting
+lines pass through the center. For $s=V/2$, opposite caps are
+complementary up to a null line whether or not $K$ is symmetric.
+Consequently
+\[
+ M(a,a+\pi)\ge4V,\qquad M(a,a+2\pi)\ge8V.
+\]
+Equality in either is equivalent to central symmetry, by splitting
+the full turn into semicircles. The global bound is attributed to Goodey~\cite{G}.
+
+\subsection*{Local equality on a nonsymmetric body}
+Take the convex hull of the closed unit disk and $v=(-6/5,0)$.
+For $|t|\le\pi/4$ we have $\cos t\ge3/5$ and $\|v+n_t\|\le1$.
+If $z$ belongs to this hull and $z\cdot n_t\ge0$, then
+$z\cdot v\le z\cdot(v+n_t)\le\|z\|$. The same upper bound holds
+for $z\cdot x$ at every disk point $x$, hence throughout the hull.
+Taking $x=z$ gives $\|z\|\le1$. Thus the positive caps at zero are
+exact half-disks. The area strictly exceeds $\pi$ since some interior
+points of the hull near $v$ lie outside the disk. In each direction
+$(3/5,\pm4/5)$ the extreme projections are $-1,1$. Any center must
+therefore be zero, impossible since $-v$ is outside the hull.
+At the endpoint angles the overlap is $\pi/4$ and the mass is
+$2\pi$. Dilation by $\sqrt{2/\pi}$ gives unit caps with overlap
+$1/2$ and mass four on a nonsymmetric body of area strictly greater
+than two. Thus the strict area restriction does not improve the bound.
+
+
+
+\section{Parallel sections and the equal-chord frame}
+For the closed body, fix orthonormal transverse and normal coordinates.
+Write $A(u)$ for the area above level $u$. For $v<u$ take the
+section $[x,x+a]$ at $u$ and $[y,z]$ at $v$.
+Put $b=z-y$. Assume $0<A(u)<V$. Then
+\begin{equation}\label{parallel}
+ b^2 A(u)\le a^2 A(v).
+\end{equation}
+Indeed when $b>0$, put $k=b/a$. We claim that
+$(p,q)\mapsto(y+k(p-x),v+k(q-u))$ sends the cap at $u$ into that at
+$v$. For $(p,q)$ in the former, let $t=(q-u)/(q-v)$. The segments
+to the endpoints at $v$ give
+\[
+ x\le (1-t)p+ty,\qquad (1-t)p+tz\le x+a.
+\]
+Hence $kt\le1$ and
+\[
+ ktp+(1-kt)y\le y+k(p-x)\le ktp+(1-kt)z.
+\]
+These extremes lie at the desired height $v+kt(q-v)$ on the same
+two segments. Convexity proves the inclusion and area scaling proves
+\eqref{parallel}. The case $b=0$ is immediate.
+
+Let $f(x)$ denote the diameter at cap area $-\log x$, with value zero
+for $x\le e^{-V}$. At $x=1$ use the actual supporting section.
+For $0<y\le x<1$, \eqref{parallel} gives
+$f(y)/\sqrt{-\log y}\le f(x)/\sqrt{-\log x}$, with the cutoff
+handled directly. For $0<x\le y\le1$ and $2\log(1/x)\le V$, use
+the opposite normal. For $x<y$ the complementary areas range from
+$V+\log x\ge V/2$ to $V+\log y\le V$. Thus $f(y)^2\le2f(x)^2$,
+which implies the factor two in \cite[Lemma 3.7]{P}. At a support
+face only the upper bound by the closed section is needed.
+Equal parameters and zero-area sets follow from the definitions.
+These arguments establish both \cite[Lemmas 3.6 and 3.7]{P}.
+
+For two interior cuts, even in different bodies, let $e_1,e_2$ be
+directed unit tangents with positive determinant, and $m,k>0$ the
+section lengths. Put $W=[m e_1,k e_2]$ and $d=\sqrt{\det W}$.
+The map $dW^{-1}$ has determinant one and takes the tangents to
+positive multiples $d/m,d/k$ of the successive coordinate vectors.
+A left half-plane is specified by a nonnegative determinant with the
+tangent, so its orientation is preserved. The new lines are perpendicular
+and both lengths equal $d$. This proves the standard-position assertion
+used in \cite[Section 6]{P} without assuming attained diameters.
+
+
+\section{From intersection area to angular mass}
+For $V>1$ we can use the closure by Section~2. Write $u_t=n_t$, $C(p,t)=C_{u_t}(p)$,
+$A(p,t)=A_{u_t}(p)$ and $C(r,t)$ for the cap of prescribed area $r$.
+Thus $U_t=C(1,t)$, $L(t)=\ell(t)$ and $\mu_K([a,b])=M(a,b)$.
+For $p\in K$, $p\in C(r,t)$ precisely when $A(p,t)\le r$.
+Consequently the image of area under $A(\cdot,t)$ is Lebesgue
+measure on $[0,V]$.
+
+We give a direct proof of the estimate in \cite[Lemma 7.3]{P}.
+This avoids a separate question about the compactness argument for
+(7.5), namely how to control the ratio there if its denominator
+tends to zero. We leave that question open. Our argument uses a single compact
+intersection and never takes a limit over pairs of caps.
+
+\begin{lemma}
+There exist absolute constants $B,b>0$ such that for every bounded
+convex set $K$ with $|K|\ge1$ and $0\le v-u\le\pi$,
+\[
+ |C(1,u)\cap C(1,v)|\le B e^{-b\mu_K([u,v])}.
+\]
+\end{lemma}
+\begin{proof}
+At area one the unit cap is the whole set and the chord length
+is zero by the cutoff in \cite[Definition 3.5]{P}. Take $|K|>1$
+and pass to the closure as in Section~2. Write $E=C(1,u)\cap C(1,v)$
+and $\lambda=|E|$. We can assume $0<\lambda\le1$.
+
+\smallskip\noindent\emph{Normalization.}
+Choose $x,y,z\in E$ maximizing $d=\det(y-x,z-x)$. This is possible
+by compactness, and $d>0$ since $E$ has interior. Interchanging
+vertices shows that this triangle has maximum area $d/2$.
+Put $W=(y-x,z-x)$. For every $x+W(a,b)\in E$, replacing $y$ or $z$
+in the determinant gives $|a|,|b|\le1$. Hence $\lambda\le4d$.
+Use the affine map
+\[
+  x+W(a,b)\longmapsto \sqrt d\,(a-1/4,b-1/4).
+\]
+Its determinant is one. The triangle contains the coordinate square
+$[0,1/2]^2$, so the image contains the closed disk about zero of
+radius $r=\sqrt d/4$. Thus $\lambda\le64r^2$.
+
+Let $D$ be the linear part of this map and $e$ the unit tangent
+whose left normal is $u_t$. The transformed tangent has direction
+$De/\|De\|$. Half-planes correspond because determinants are
+preserved, and the transformed chords have length $\|De\|L(t)$.
+Differentiating a continuous lift of the tangent angle gives
+$\det(De,De')/\|De\|^2=1/\|De\|^2$. Such a lift on the open
+semicircle starting at $u$ can be written relative to the initial
+transformed tangent as $\pi/2-\arctan(X/Y)$, where $X,Y$ are the
+components of $De$ in that oriented frame. Here $Y>0$ by the
+determinant identity. The two ends of the full semicircle map to antipodes, so
+the lift preserves order and sends subintervals to intervals of
+length at most $\pi$. The Jacobian cancels the chord factor squared,
+preserving mass. We keep the original notation for the transformed
+body and normal angles.
+
+\smallskip\noindent\emph{Chord endpoints.}
+For a point $p$ and $u\le t\le v$, we have
+\[
+ C(p,t)\subset C(p,u)\cup C(p,v).
+\]
+For span less than $\pi$ the intermediate normal is a nonnegative
+linear combination of the endpoint normals. For span $\pi$ the two
+half-planes cover the plane. In particular $A(0,t)\le2$ since zero
+belongs to both endpoint unit caps. Write $u_t\cdot z=h$ for the
+unit line and $L=L(t)$. The cap at level $\min(0,h)$ has area at
+most two and contains zero and both chord endpoints. Taking the
+triangle on these three points gives $|h|L\le4$. For each endpoint
+$z$, choose a radius vector of length $r$ perpendicular to $z$ with
+nonnegative projection on $u_t$. This vector lies in the same cap.
+The triangle it forms with zero and $z$ has area $r\|z\|/2$,
+so $\|z\|\le4/r$ and $L\le8/r$.
+
+\smallskip\noindent\emph{Four directions.}
+Choose an endpoint $z$ with $\|z\|\ge L/2$. For any $\beta$,
+the sine subtraction formula gives
+\[
+ \|z\|\,|\sin(t-\beta)|\le |h|+|u_\beta\cdot z|.
+\]
+For each of $C(0,u),C(0,v)$ fix a vector $w$ of maximum norm
+in that cap. If $z$ belongs to one of these caps, choose $u_\beta$
+perpendicular to its $w$. The triangle $0,z,w$ has area at most
+one, whence $\|w\|\,|u_\beta\cdot z|\le2$ and
+$L|u_\beta\cdot z|\le4$. Otherwise both endpoint projections
+are negative. Write $z=h u_t+k(-\sin t,\cos t)$. Choose
+$\beta=v$ if $k\ge0$ and $\beta=u$ otherwise. Then
+$u_\beta\cdot z=h\cos(\beta-t)+k\sin(\beta-t)\ge-|h|$.
+Again $L|u_\beta\cdot z|\le4$. Thus among four fixed directions
+modulo $\pi$ there is always one with
+$L^2|\sin(t-\beta)|\le16$.
+
+\smallskip\noindent\emph{Summation.}
+Take $C=16384$, allowing the relaxed bound $L\le16/r$.
+Then $\lambda L^2\le C$. For one fixed direction, the set
+$|\sin(t-\beta)|\le\delta$ on the interval has length at most
+$2\pi\delta$. Indeed the nearest representatives modulo $\pi$
+can be chosen from two successive ones, and the distance to the
+nearest is at most $\pi\delta/2$ by concavity of sine on $[0,\pi/2]$.
+For $j\ge0$ the difference
+$\min(L^2,4^{j+1})-\min(L^2,4^j)$ vanishes outside the union
+of the four such sets with $\delta=C/4^j$. Its integral is at
+most $4^{j+1}8\pi C/4^j=32\pi C$. Starting with the truncation
+at one and summing $\lceil\log(C/\lambda)/\log 4\rceil$ differences gives
+\[
+ \mu_K([u,v])\le\pi+32\pi C\left(1+\frac{\log(C/\lambda)}{\log 4}\right).
+\]
+Rearrangement gives the claim with $b=\log 4/(32\pi C)$ and
+$B=4C e^{b\pi}$.
+\end{proof}
+
+
+In particular half overlap on an arc of length at most $\pi$ gives
+$4\le M(a,b)\le b_0^{-1}\log(2B)$, where $b_0$ denotes the exponential
+rate just obtained. The upper bound and the depth comparison use
+different arguments. The normalization by a triangle enters only
+the upper bound here.
+
+\section{The integral estimate and its proof}
+The assertion of \cite[Lemma 7.4, (7.6)]{P}, in this notation, is that
+there is an absolute $\delta>0$ such that for $\theta\le\psi\le\theta+\pi$,
+\[
+ \int_K e^{-A(p,\theta)} e^{-A(p,\psi)}\dd p
+ \ll e^{-\delta\mu_K([\theta,\psi])}.
+ \tag{7.6}
+\]
+The implied constant is absolute. Section 3 of \cite{P} allows bounded
+convex sets and uses large area where required. No lower bound on
+angular separation or on interval mass occurs in this lemma.
+
+\subsection{A family of examples}
+On p.~16 of the IMS reprint, following (7.7), let $\theta_1,\psi_1$
+trisect the interval in $\mu_K$-mass. The step at issue infers
+$p\in C(1,\theta_1)\cap C(1,\psi_1)$ from $A(p,\theta_2)<1$ and
+$A(p,\psi_2)<1$ at some directions in the first and last closed thirds.
+The union identity (7.7) itself follows from the inclusion in
+Section~5, since the union over the interval includes both endpoints.
+It bounds the intermediate depth by the \emph{sum} of the two
+witness depths, which need not be less than one.
+
+Take $R\ge2$ and $K=\{(x,y):|x|\le y\le R\}$, of area $R^2$.
+Use normals proportional to $(t,1)$, traversing $t$ from $s$ to $-s$
+where $s=1/(4R^2)$. The line $y+tx=c$ meets the two sloping sides
+at abscissae $-c/(1-t)$ and $c/(1+t)$. For $0<c\le R(1-|t|)$
+the triangle below has area $c^2/(1-t^2)$ by the determinant formula.
+Thus the unit level is
+\[
+ c(t)=\sqrt{(R^2-1)(1-t^2)}.
+\]
+Indeed $c(t)<R(1-|t|)$ is equivalent to $(2R^2-1)|t|<1$.
+The chord length is $2c(t)\sqrt{1+t^2}/(1-t^2)$, and the absolute
+angular differential is $|dt|/(1+t^2)$. Hence the density in slope
+is $4(R^2-1)/(1-t^2)$. The mass is $8(R^2-1)\operatorname{arctanh}s$,
+and the two interior slopes are $q,-q$ with
+$q=\tanh((\operatorname{arctanh}s)/3)$. In particular $0<q<s$.
+
+Set $p=(0,(c(s)+c(q))/2)$. Its ordinate lies strictly between
+$c(s)$ and $c(q)$ and below $R(1-s)$, since $c(q)\le\sqrt{R^2-1}<R(1-s)$ by
+squaring. Thus for $p=(0,y_0)$ the depth throughout this interval
+is $R^2-y_0^2/(1-t^2)$. At both endpoints the area through
+$p$ is strictly less than one, whereas at both trisections it is
+strictly greater than one. Strictness also allows witnesses slightly
+inside the outer thirds. These are compact convex bodies of unbounded
+area. The intervals have mass at most four, since
+$\operatorname{arctanh}s=\int_0^s(1-t^2)^{-1}\dd t\le2s$.
+In particular the examples are compatible
+with (7.6). The calculation concerns only the stated inference.
+
+\subsection{Proof of (7.6)}
+Assume first that $V>1$. Let $M=\mu_K([\theta,\psi])$. The case $M=0$ follows by integrating
+one exponential, with integral at most one by the area distribution.
+Otherwise use the mass trisections above, which exist by continuity
+and positivity of the density. In either outer third choose
+$n=1+\lfloor M/3\rfloor$ directions with cumulative masses
+$0,1,\ldots,n-1$ from its start. Write $D_i$ for their half-unit caps.
+For $F=\sum_i\mathbf1_{D_i}$, the preceding lemma and nesting give
+\[
+ \int F=n/2,\qquad
+ \int F^2\le B\sum_{i,j}e^{-b|i-j|}
+ \le nD,\qquad D=B(1+2/(e^b-1)).
+\]
+Cauchy--Schwarz on the union gives $|\bigcup_i D_i|\ge n/(4D)$.
+This avoids any formula for area swept by a family of caps.
+
+Fix $p\in K$, and put $S=A(p,\theta)+A(p,\psi)$.
+If all sampled depths in either third are at least $1/2$, the
+corresponding half-unit caps are contained in the through-$p$ caps
+there. As above these lie in the union of the endpoint through-$p$
+caps, so $S\ge M/(12D)$. Otherwise choose a sample of depth below
+$1/2$ in each outer third. Both trisection through-$p$ caps lie in
+the union of these two through-$p$ caps, of area less than one.
+Hence $p$ belongs to both trisection unit caps.
+
+On this intersection bound the integrand by one and apply the lemma.
+Elsewhere $e^{-S}\le e^{-M/(24D)}e^{-A(p,\theta)/2}$.
+By the area distribution,
+$\int_K e^{-A(p,\theta)/2}\dd p\le\int_0^\infty e^{-s/2}\dd s=2$.
+Thus the integral in (7.6) is bounded by
+$B e^{-bM/3}+2e^{-M/(24D)}$. We may take
+$\delta=\min\{b/3,1/(24D)\}$ with implied constant $B+2$.
+
+For $|K|\le1$ the integrand is at most one and the integral is at most one. Definition 3.5 of
+\cite{P} assigns zero length at and below the cutoff $e^{-|K|}$,
+so the mass at $e^{-1}$ vanishes. No smoothness or strict convexity
+is used.
+
+
+\section{Polygon moments and disjoint pieces of caps}
+
+Let $K$ be a planar convex body of area $V\ge2$ and let $\eta$ be a
+unit-intensity Poisson process on $K$. Write $N$ for the number of
+extreme points of its convex hull and $A$ for the area missed by that
+hull. This convention counts zero, one and two vertices for the empty
+hull, a singleton and a nontrivial segment, respectively.
+Both variables are square integrable, since $N\le\#\eta$ and $0\le A\le V$.
+Write $L=M(0,2\pi)$ and use constants $B,b>0$ from the intersection
+bound $|U_u\cap U_v|\le B e^{-b M(u,v)}$ for $0\le v-u\le\pi$.
+
+The following is the part of \cite[Section~9]{P} used for the normal
+approximation. Sections~7--12 give an independent proof.
+\begin{theorem}
+There are absolute constants $c_*,C_*>0$ such that, for every bounded
+convex planar set of area at least two, at unit intensity and for
+each $X\in\{N,A\}$,
+\[
+ c_* L\le\mathbb E X\le C_* L,\qquad
+ \operatorname{Var}X\ge c_*L .
+\]
+\end{theorem}
+We first work with compact bodies. The last step passes to arbitrary
+bounded convex sets and arbitrary realizations of the process.
+
+\subsection*{Lower bounds on both expectations}
+Choose the heavier of the two semicircles starting at $0$ and $\pi$.
+Its mass $m$ is at least $L/2$. For any $d>0$, continuity and strict
+increase of the cumulative mass on this arc give ordered directions
+$t_i$ at masses $id$ from its start, $0\le i<n=\lfloor m/d\rfloor+1$.
+Thus $L\le2dn$ and the mass between any pair is $d|i-j|$.
+This also covers $m<d$ with a single sample.
+
+First take $d=1$ and put $C_i=C(1/2,t_i)$. Nesting and the intersection
+estimate give
+\[
+ \sum_j |C_i\cap C_j|\le D,\qquad
+ D=B\left(\frac{2}{1-e^{-b/3}}-1\right),
+\]
+using the relaxed geometric series with ratio $e^{-b/3}$.
+For $W=\bigcup_i C_i$ and $f=\sum_i\mathbf1_{C_i}$ we have
+$\int_W f=n/2$ and $\int_W f^2\le nD$. Hence $|W|\ge n/(4D)\ge L/(8D)$
+by Cauchy--Schwarz.
+
+Partition $W$ into the disjoint pieces $E_i=C_i\setminus\bigcup_{j<i} C_j$.
+If $C_i$ is empty of points then all of $E_i$ is missed, since the
+generators lie strictly below its cutting line. This event has probability
+$e^{-1/2}$. If exactly one point lies in $E_i$ and none in $C_i\setminus E_i$,
+the point is the unique maximizer of the normal projection, hence a
+vertex. Independence of counts on these two disjoint sets gives probability
+$|E_i|e^{-1/2}$, also when $|E_i|=0$. Distinct pieces certify distinct
+vertices. Summing the two estimates separately gives
+\[
+ \min\{\mathbb E A,\mathbb E N\}
+ \ \ge\ e^{-1/2}|W|\ \ge\ \frac{e^{-1/2}}{8D}L .
+\]
+No independence across the different caps is needed.
+
+\section{Uniform upper bounds on the means}
+Starting at angle zero, advance to a direction less than $\pi$ ahead
+whose unit cap overlaps the present one in area $1/2$. Such a direction
+exists by continuity, since the opposite overlap is zero for $V\ge2$.
+Stop at the first step reaching or passing $2\pi$ and truncate the
+last angular interval. Each complete step has mass at least four, so
+the procedure terminates. The number $k$ of intervals satisfies
+$k\ge3$ and $4(k-1)\le L$, hence $k\le3L/8$.
+
+For a nonempty realization and a step $[u,v]$ before truncation, take a
+generator $p$ maximizing projection at $u$ and write $R=A_{n_u}(p)$.
+If $x\in K$ has projection at least that of $p$ at an intermediate
+angle, the same inequality holds at one endpoint by the positive
+linear combination of normals. Depth decreases with projection.
+At the second endpoint use the comparison of Section~1 twice to obtain
+\[
+ A_{n_u}(x)\le H(1+R),\qquad H=136(1+136).
+\]
+Every vertex is a maximizer in some direction, and every missed point
+is strictly separated from the hull in some direction. Thus the union
+of these enlarged caps covers all vertices and all missed points.
+When the configuration is empty put $R=V$ at every step. The enlarged
+caps then cover the body as well.
+
+At each fixed starting angle $\Pr(R\ge j)\le e^{-j}$ for integers
+$0\le j\le V$, by the void probability of the open cap of area $j$.
+For $j>V$ the probability is zero. On $j\le R<j+1$ the enlarged cap
+has area at most $H(j+2)$ and is contained in the deterministic cap of
+area $\min(V,H(j+2))$. Its point count is therefore bounded by a
+Poisson count $Y_j$ of mean at most $H(j+2)$. Cauchy--Schwarz gives
+\[
+ \mathbb E[Y_j\mathbf1_{\{R\ge j\}}]\le
+ \sqrt{H(j+2)+H^2(j+2)^2}\ e^{-j/2}.
+\]
+Summing over $j$ bounds both expected contributions per interval by
+absolute constants. Summing over the $k$ intervals proves
+$\max(\mathbb E N,\mathbb E A)\le C L$. This elementary estimate
+avoids any independence between the cap size and its count.
+The Lean proof reuses the stronger fourth-moment estimate already
+proved for the local envelopes, at depth parameter zero, and sums
+the actual local scores. It handles configurations with fewer than
+three points separately.
+
+\section{Variance from orthogonal tests}
+
+Fix $F\in\{N,-A\}$. Suppose that for each direction $t$ a measurable
+real random variable $T_t$ satisfies
+\[
+ |T_t|\le1,\qquad \mathbb E T_t=0,\qquad
+ \mathbb E(F T_t)\ge c>0,\qquad
+ \mathbb E(T_u T_v)=0\quad\text{if }|U_u\cap U_v|<\varepsilon ,
+\]
+where $c,\varepsilon>0$ are absolute. No regularity in $t$ is needed.
+Use the same sampling procedure with $d=1+|\log(B/\varepsilon)|/b$.
+Distinct sampled caps meet in area at most $Be^{-bd}<\varepsilon$.
+Put $Z=\sum_i T_{t_i}$. Then $\mathbb E Z^2\le n$ by orthogonality
+and $\mathbb E[(F-\mathbb E F)Z]\ge nc$. Expanding
+$\mathbb E[(F-\mathbb E F-cZ)^2]\ge0$ yields
+\[
+ \operatorname{Var}F\ge c^2n\ge\frac{c^2}{2d}L .
+\]
+This reduces the variance bound to the construction of the tests.
+
+\section{A uniform local insertion in a unit cap}
+\label{sec:shield}
+A local change of a finite configuration can remove old vertices as
+well as create new ones. We construct three small regions in a cap
+so that a point added in the third region preserves every old vertex
+when the first two regions contain the only old points of the cap.
+
+For points $p,q,r$ write $[p,q,r]=\det(q-p,r-p)$. Put
+$\varepsilon=10^{-6}$ and $\gamma=\pi\varepsilon^2$.
+\begin{lemma}
+Let $K$ be a planar convex body of area at least two and let $U$ be
+any closed unit cap. There exist pairwise disjoint compact sets
+$A,B,D\subset U$, each of area $\gamma$, with the following properties.
+Every unit cap $U'$ meeting $D$ satisfies $|U\cap U'|\ge\gamma$.
+For any $x\in A$, $y\in B$, $z\in D$ we have
+\[
+ [x,y,z]\ge 1/200000.
+\]
+Every $w\in K\setminus U$ satisfies
+\[
+ [z,x,w]>0,\qquad [y,z,w]>0,\qquad [x,y,w]<0.
+\]
+\end{lemma}
+\begin{proof}
+Apply the maximum-triangle normalization used in the intersection
+estimate, now to $U$ itself. Its area is one, so the normalized cap
+contains the closed disk of radius $1/8$ centered at zero.
+Choose positively oriented orthonormal coordinates in which the
+outward normal to the cut is vertical and points upwards. These
+operations preserve both area and signed determinants.
+
+Write $w=(u,v)\in K\setminus U$. The cutting height is at most
+$-1/8$, hence $v\le-1/8$. The point $w/(8(-v))$ belongs to the
+segment from zero to $w$ and lies in $U$. Every point of $U$ has
+norm at most $32$. Indeed, the triangle formed by zero, the point
+and an endpoint of a perpendicular radius of length $1/8$ is
+contained in $U$ and has area equal to the norm divided by $16$.
+Using only $|U|\le2$ here gives the stated norm bound. Hence
+\[
+ |u|\le256(-v).
+\]
+
+Take $A,B,D$ to be the closed disks of radius $\varepsilon$ about
+$(-1/16,0)$, $(1/16,0)$ and $(0,10^{-4})$, respectively.
+They are disjoint and lie inside the disk of radius $1/8$.
+If a cap $U'$ of outward unit normal $n$ contains $z\in D$,
+its cutting height is at most $n\cdot z\le 1/1000$.
+The disk of radius $\varepsilon$ about $n/16$ therefore lies in
+both caps. This proves the claimed overlap even for contact at
+a boundary point.
+
+Use subscripts $1,2$ for the horizontal and vertical coordinates.
+The center locations and the error bound $\varepsilon$ give
+\[
+ y_1-x_1\ge 1/10,\quad z_2-x_2\ge 1/12000,\quad
+ |z_1-x_1|\le 1/10,\quad |y_2-x_2|\le 1/100000.
+\]
+The lower bound on $[x,y,z]$ follows by multiplication and subtraction.
+For $p=x$ or $z$ let $H_p=p_2-v>0$. Since $|p_1|\le1/10$ and
+$|p_2|\le1/1000$, we have
+\[
+ |u-p_1|\le256(-v)+1/10\le300H_p.
+\]
+Each of $z_1-x_1$, $y_1-z_1$ and $y_1-x_1$ is at least $1/20$.
+The absolute vertical differences are at most $1/8000$.
+Expanding $[z,x,w]$, $[y,z,w]$ and $-[x,y,w]$ with respective
+origins $z,z,x$ thus bounds each from below by
+$(1/20-300/8000)H_p>0$. Taking inverse images gives the required
+sets in the original body.
+\end{proof}
+
+\subsection*{Effect on the two polygon scores}
+Let $S\subset K$ be finite with $S\cap U=\{x,y\}$, where $x\in A$
+and $y\in B$. Insert any $z\in D$. Put $\Delta=[x,y,z]>0$.
+The lines through $z,x$ and through $y,z$ support the new hull,
+with no other generators on either line. Thus all three points
+are vertices. For any other old vertex $w$ choose a linear functional
+$L$ strictly maximized there on $S$, by separating $w$ from the
+convex hull of the other generators. Write
+\[
+ \Delta w=\alpha x+\beta y+\eta z,\qquad
+ \Delta=\alpha+\beta+\eta,\qquad
+ (\alpha,\beta,\eta)=([y,z,w],[z,x,w],[x,y,w]).
+\]
+Here $\alpha,\beta>0$ and $\eta<0$. Subtracting $\Delta L(w)$
+after applying $L$ gives
+\[
+ \eta\big(L(z)-L(w)\big)
+ =\alpha\big(L(w)-L(x)\big)+\beta\big(L(w)-L(y)\big)>0.
+\]
+Thus $L(z)<L(w)$ and $w$ remains a vertex. The vertex count
+increases by at least one.
+
+The old hull is contained in $[x,y,\cdot]\le0$.
+The new hull contains the triangle with vertices
+$z,(x+z)/2,(y+z)/2$, entirely in $[x,y,\cdot]>0$.
+Its area is $\Delta/8$. The missed area therefore decreases by
+at least $\Delta/8$. Both arguments apply when $S=\{x,y\}$.
+In particular $\min\{1,\gamma,1/1600000\}$ is a common positive
+lower bound for the three region areas, the asserted overlap
+and the two score changes in their respective directions.
+
+\section{A centered local test}
+Use the three patches from Section~\ref{sec:shield} and put
+$\kappa=\min(1,\gamma/8,1/1600000)$. Write $A_1,A_2$ for the
+anchor patches and $D$ for the insertion patch. Let $G$ be the event
+of exactly one point in each anchor patch and no point in
+$U\setminus(A_1\cup A_2\cup D)$. With $J=\#(\eta\cap D)$ and
+$p_i=\Pr(J=i)$ define
+\[
+ T=\mathbf1_G(p_0\mathbf1_{\{J=1\}}-p_1\mathbf1_{\{J=0\}}).
+\]
+The count $J$ is independent of the entire configuration off $D$.
+Indeed any finite list of outside counts is a function of counts on
+disjoint Boolean atoms outside $D$. Independence for these atoms
+extends to the sigma field generated by the counts by the monotone
+class theorem. That sigma field describes the outside configuration.
+In particular $|T|\le1$ and $T$ is orthogonal to every bounded
+measurable function of the outside configuration, including constants.
+
+Take $F=N$ or $F=-A$ and let $F_0$ be its value after deleting all
+points of $D$. This variable is integrable since it is bounded in
+absolute value by $\#\eta+V$. Equivalently, independence gives
+$p_0\mathbb E|F_0|=\mathbb E[|F|\mathbf1_{\{J=0\}}]$.
+By the insertion estimate,
+\[
+ \mathbb E(FT)=\mathbb E[(F-F_0)T]\ge
+ \kappa p_0\Pr(G,J=1)\ge \kappa^4 e^{-5}.
+\]
+Indeed each required one-point probability is at least $\kappa e^{-1}$,
+and the two void probabilities are at least $e^{-1}$ each. All the
+sets defining $G$ and $J$ are disjoint. The contrast is zero for
+$J\ge2$, and the score change vanishes for $J=0$.
+
+If two unit caps overlap in area less than $\kappa$, the insertion
+patch of the first misses the whole second cap. The second test
+therefore depends only on the configuration outside the first patch
+and their product has expectation zero. Apply the orthogonal test
+estimate with $c=\kappa^4 e^{-5}$ and $\varepsilon=\kappa$.
+Since negation leaves variance unchanged, both variances are bounded
+below by an absolute positive multiple of $L$.
+
+\section{Transport to bounded convex sets and arbitrary realizations}
+
+Suppose the two mean bounds and the variance lower bound hold for the
+canonical law of the finite set on every compact body of area at least
+two. For a bounded convex set $S$ of area at least two take $K=\overline S$.
+The null boundary gives the same restricted Lebesgue measure and the
+same missed area for every finite configuration. Each unit cut is interior,
+so the chord diameters and hence the full mass agree by the closure
+argument above. Switching between normals and oriented tangents translates
+the angular coordinate and preserves total mass.
+
+For a measurable finite-set realization on any probability space,
+supported on $S$ almost surely, replace the configuration by the empty
+set on the measurable null event that it is not supported on $K$.
+Its law on configurations in $K$ has the required count distributions
+and independence on disjoint measurable sets, since all counts agree
+almost surely with the original ones. The pushforward integral identity
+and almost-sure equality preserve both expectations and variances.
+Taking the smaller of the two lower constants and the larger of the
+upper mean constants therefore gives simultaneous bounds with absolute
+constants for both statistics.
+\section{Verification and scope}
+This supplement concerns the Poisson model. Its cap and
+moment estimates hold without smoothness, curvature or strict convexity
+assumptions. The nonsymmetric example in Section~3 attains both sharp
+constants on a single body.
+
+The Lean~4 library proves the comparison for finite-dimensional real
+normed spaces with additive Haar measure in
+\texttt{CapDepth.compare\_depths}. Its Euclidean specialization uses
+unit normals. The planar application \texttt{Pardon.depth136} feeds
+the localization estimate for Poisson polygons. The earlier common-disk
+comparison remains separately verified.
+
+In the \texttt{Pardon.Sweep} namespace, \texttt{quarter\_mass},
+\texttt{quarter\_optimal} and \texttt{half\_optimal} give the rotation
+bound and both optimality statements. The \texttt{AreaScale} results
+treat every interior cap area and arbitrary centers. Chord bisection
+is expressed by closure of the chord under reflection in the common
+point. The \texttt{Example} results treat the original and rescaled hulls. The section and frame arguments,
+the intersection estimate, the counterexample and the corrected
+integral bound are also formalized. The formal proofs may use
+different absolute constants in the decay bounds. No literature
+hypothesis enters these geometric results. The uniform comparisons
+of \cite[opening of Section~9 and (9.1)]{P} are proved in
+\texttt{Body.section9} for both scores at $V\ge2$. The later upper
+variance estimate is outside this assertion. The uniform Poisson
+Berry--Esseen theorem retains the comparison as an explicit hypothesis
+alongside the second-order Poincar\'e inequality of \cite{TY}.
+
+\begin{thebibliography}{3}
+\bibitem{G} P.~R. Goodey, Mean square inequalities for chords of convex
+sets, \emph{Israel J. Math.} \textbf{42} (1982), 132--150.
+\bibitem{P} J. Pardon, Central limit theorems for random polygons in
+an arbitrary convex set, \emph{Ann. Probab.} \textbf{39} (2011),
+no.~3, 881--903. \href{https://doi.org/10.1214/10-AOP568}{doi:10.1214/10-AOP568}.
+IMS reprint \href{https://arxiv.org/abs/1003.4209v3}{arXiv:1003.4209v3},
+Sections 3, 4, 7 and 9.
+\bibitem{TY} T. Trauthwein and J.~E. Yukich, Second-order
+Poincar\'e inequalities and localization on the Poisson space, preprint,
+\href{https://arxiv.org/abs/2605.23292v1}{arXiv:2605.23292v1},
+Theorem~2.1 and Remark~2.2.
+\end{thebibliography}
+\end{document}

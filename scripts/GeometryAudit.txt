@@ -1,0 +1,40 @@
+import Lean.Elab.Command
+open Lean Elab Command
+run_cmd do
+  let env ← getEnv
+  let allowed := [``propext, ``Classical.choice, ``Quot.sound]
+  let mut count := 0
+  let mut state : CollectAxioms.State := {}
+  for m in env.header.moduleNames, d in env.header.moduleData do
+    if (`PoissonPolygons).isPrefixOf m || (`PardonAudit).isPrefixOf m then
+      for n in d.constNames do
+        state := (((CollectAxioms.collect n).run env).run state).2
+        count := count + 1
+      logInfo m!"{m}: {d.constNames.size} declarations"
+  if count == 0 then throwError "No geometry declarations"
+  if state.axioms.any (!allowed.contains ·) then
+    throwError "Unexpected axiom dependency in {state.axioms}"
+  logInfo m!"Checked {count} declarations. Axioms: {state.axioms}"
+
+-- Emit the direct project dependencies for every declaration, including
+-- generated names. Non-project dependencies are covered by the scan above.
+run_cmd do
+  let env ← getEnv
+  let mut names : NameSet := {}
+  for m in env.header.moduleNames, d in env.header.moduleData do
+    if (`PoissonPolygons).isPrefixOf m || (`PardonAudit).isPrefixOf m then
+      for n in d.constNames do names := names.insert n
+  let mut rows : Array String := #[]
+  for n in names do
+    let some ci := env.checked.get.find? n | throwError "Missing declaration {n}"
+    let render := fun (xs : NameSet) =>
+      if (xs.toList.filter names.contains).isEmpty then "-" else String.intercalate " " (((xs.toList.filter names.contains).map toString).mergeSort)
+    let extra := match ci with
+      | .thmInfo v => v.value.getUsedConstantsAsSet
+      | .defnInfo v => v.value.getUsedConstantsAsSet
+      | .opaqueInfo v => v.value.getUsedConstantsAsSet
+      | .inductInfo v => NameSet.ofList v.ctors
+      | _ => {}
+    rows := rows.push s!"{n}\t{render ci.type.getUsedConstantsAsSet}\t{render extra}"
+  if let some path ← IO.getEnv "POLYGON_GRAPH" then
+    IO.FS.writeFile path ("declaration\ttype\tvalue_and_structural_dependencies\n" ++ String.intercalate "\n" (rows.toList.mergeSort) ++ "\n")
